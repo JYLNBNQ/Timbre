@@ -113,7 +113,10 @@ function chart(){
  const series=pro()&&p?[[p.theoretical,'#b6c4d4',[5,4],'理论'],[p.safe,'#ffc174',[3,3],'工程'],[p.actual,color(active),[],'实际']]:order.map((q,i)=>[q?q.actual:new Float64Array(V.length),color(i),[],key(i)]);
  let top=9,bot=-15;
  if(!$('zoom').checked)for(const [a] of series)for(const v of a){top=Math.max(top,Math.ceil(v/3)*3);bot=Math.min(bot,Math.floor(v/3)*3)}
- const X=f=>32+Math.log10(f/20)/3*(w-49),Y=v=>8+(top-v)/(top-bot)*(h-32);
+ const show=$('spectrum').checked,right=show?32:17;
+ bands.style.marginRight=right+'px';
+ $('powerKey').hidden=!show;
+ const X=f=>32+Math.log10(f/20)/3*(w-32-right),Y=v=>8+(top-v)/(top-bot)*(h-32);
  g.fillStyle='#203448';g.fillRect(X(6000),8,X(20000)-X(6000),h-32);
  g.fillStyle='#193338';g.fillRect(X(500),8,X(2000)-X(500),h-32);
  // Static grid only. Share the band strip's edges and the chart's log scale.
@@ -136,8 +139,9 @@ function chart(){
  g.font='11px system-ui';g.fillStyle='#acc2d4';
  const tick=3*Math.ceil((top-bot)/24);
  for(let v=Math.ceil(bot/tick)*tick;v<=top;v+=tick){
-  g.fillText(String(v),3,Y(v)+4);g.strokeStyle=v?'#314354':'#8eacbf';g.beginPath();g.moveTo(32,Y(v));g.lineTo(w-17,Y(v));g.stroke()
+  g.fillText(String(v),3,Y(v)+4);g.strokeStyle=v?'#314354':'#8eacbf';g.beginPath();g.moveTo(32,Y(v));g.lineTo(w-right,Y(v));g.stroke()
  }
+ if(show)spectrum.axis(g,w,h);
  g.textAlign='center';
  const ticks=[20,40,60,100,200,500,1000,2000,4000,6000,10000,16000,20000];
  const occupied=[];
@@ -159,9 +163,9 @@ function chart(){
   g.globalAlpha=pro()&&p||i===active?.98:.58;g.beginPath();V.forEach((f,j)=>g.lineTo(X(f),Y(a[j])));g.stroke();
   const el=document.createElement('span');el.style.color=col;el.textContent=(dash.length?'┄ ':'━ ')+label;$('legend').append(el);
  });
- g.restore();spectrum.layers(grid,lines,X,h,d);put('probe',$('zoom').checked?'超出范围的曲线已裁切，触摸查看原值':'横轴 Hz · 纵轴 dB · 触摸读数');
+ g.restore();spectrum.layers(grid,lines,X,h,d,order,p,color);put('probe',$('zoom').checked?'超出范围的曲线已裁切，触摸查看原值':'横轴 Hz · 纵轴 dB · 触摸读数');
  c.onpointermove=c.onpointerdown=e=>{
-  const i=Math.min(V.length-1,Math.max(0,Math.round((e.clientX-c.getBoundingClientRect().left-32)/(w-49)*(V.length-1))));
+  const i=Math.min(V.length-1,Math.max(0,Math.round((e.clientX-c.getBoundingClientRect().left-32)/(w-32-right)*(V.length-1))));
   put('probe',Math.round(V[i])+' Hz · '+series.map(([a,col,dash,label])=>label+' '+fmt(a[i])).join(' / ')+' dB');
  };
 }
@@ -185,7 +189,7 @@ function choose(i){
  $('match').disabled=!profiles.length||hidden;put('match',match?'✓ 电平匹配':'电平未匹配');
  debug(p);chart();
 }
-$('zoom').onchange=chart;$('pro').onchange=chartAndDebug;
+$('spectrum').onchange=chart;$('zoom').onchange=chart;$('pro').onchange=chartAndDebug;
 function chartAndDebug(){debug(selected());chart()}
 window.addEventListener('resize',chart);
 $('blind').onclick=()=>{

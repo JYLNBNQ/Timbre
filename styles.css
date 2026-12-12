@@ -56,3 +56,4 @@ dialog::backdrop{background:#000a}#choices{overflow:auto;flex:1;margin-bottom:12
 @container (max-width:320px){
  #bands span:nth-child(-n+7){writing-mode:vertical-rl;white-space:nowrap;letter-spacing:1px}
 }
+#axisKey{display:flex;justify-content:space-between;color:#9cb1bf;font-size:11px;margin-top:4px}#powerKey{color:#98aebb}

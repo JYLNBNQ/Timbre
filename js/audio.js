@@ -69,7 +69,12 @@ export class Player{
  constructor(ctx,info){
   this.ctx=ctx;this.info=info;this.pos=0;this.generation=0;this.extra=0;
   this.master=ctx.createGain();this.master.gain.value=0;
+  // Mirror the common preamp on a dry analysis bus, independent of the audible crossfade.
   this.split=ctx.createChannelSplitter(2);
+  this.dry=ctx.createGain();
+  this.dry.channelCountMode='explicit';
+  this.dry.channelCount=2;
+  this.dry.connect(this.split);
   this.meters=[0,1].map(channel=>{
    const meter=ctx.createAnalyser();
    meter.fftSize=4096;
@@ -85,11 +90,11 @@ export class Player{
    if(!c.audioWorklet)throw Error();
    await c.audioWorklet.addModule(new URL('./guard.js',import.meta.url));
    const q=new AudioWorkletNode(c,'timbre-guard',{outputChannelCount:[2]});
-   q.port.onmessage=()=>{this.extra+=2;this.master.gain.setTargetAtTime(amp(this.db-this.extra),c.currentTime,.006);this.info('峰值保护触发 · 额外衰减 '+this.extra+' dB')};
-   this.master.connect(q).connect(c.destination);q.connect(this.split);
+   q.port.onmessage=()=>{this.extra+=2;for(const bus of [this.master,this.dry])bus.gain.setTargetAtTime(amp(this.db-this.extra),c.currentTime,.006);this.info('峰值保护触发 · 额外衰减 '+this.extra+' dB')};
+   this.master.connect(q).connect(c.destination);
   }catch{
    const q=c.createWaveShaper();q.curve=Float32Array.of(-.995,0,.995);
-   this.master.connect(q).connect(c.destination);q.connect(this.split);this.fallback=true;
+   this.master.connect(q).connect(c.destination);this.fallback=true;
   }
  }
  tell(){return this.src?(this.ctx.currentTime-this.start)%this.buf.duration:this.pos}
@@ -130,7 +135,10 @@ export class Player{
   }
   if(token!==this.generation)return false;
   this.db=Math.min(preamp(profiles),-1.5-20*Math.log10(Math.max(1,ref.peak)));
-  this.master.gain.cancelScheduledValues(c.currentTime);this.master.gain.value=amp(this.db);
+  for(const bus of [this.master,this.dry]){
+   bus.gain.cancelScheduledValues(c.currentTime);
+   bus.gain.value=amp(this.db);
+  }
   this.ready=true;return true;
  }
  select(index){
@@ -148,6 +156,7 @@ export class Player{
    const g=c.createGain();g.gain.value=i===this.index+1?amp(p?p.offset+p.match:0):0;
    build(c,s,p).connect(g);g.connect(this.master);return g;
   });
+  s.connect(this.dry);
   this.src=s;this.start=c.currentTime-this.pos;s.start(0,this.pos);this.onTransport?.();
  }
 }
