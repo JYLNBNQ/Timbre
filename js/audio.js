@@ -69,6 +69,14 @@ export class Player{
  constructor(ctx,info){
   this.ctx=ctx;this.info=info;this.pos=0;this.generation=0;this.extra=0;
   this.master=ctx.createGain();this.master.gain.value=0;
+  this.split=ctx.createChannelSplitter(2);
+  this.meters=[0,1].map(channel=>{
+   const meter=ctx.createAnalyser();
+   meter.fftSize=4096;
+   meter.smoothingTimeConstant=.8;
+   this.split.connect(meter,channel);
+   return meter;
+  });
   this.guard=this.protect();
  }
  async protect(){
@@ -78,15 +86,15 @@ export class Player{
    await c.audioWorklet.addModule(new URL('./guard.js',import.meta.url));
    const q=new AudioWorkletNode(c,'timbre-guard',{outputChannelCount:[2]});
    q.port.onmessage=()=>{this.extra+=2;this.master.gain.setTargetAtTime(amp(this.db-this.extra),c.currentTime,.006);this.info('峰值保护触发 · 额外衰减 '+this.extra+' dB')};
-   this.master.connect(q).connect(c.destination);
+   this.master.connect(q).connect(c.destination);q.connect(this.split);
   }catch{
    const q=c.createWaveShaper();q.curve=Float32Array.of(-.995,0,.995);
-   this.master.connect(q).connect(c.destination);this.fallback=true;
+   this.master.connect(q).connect(c.destination);q.connect(this.split);this.fallback=true;
   }
  }
  tell(){return this.src?(this.ctx.currentTime-this.start)%this.buf.duration:this.pos}
  stop(){
-  if(this.src){this.pos=this.tell();this.src.stop();this.src.disconnect();this.src=null}
+  if(this.src){this.pos=this.tell();this.src.stop();this.src.disconnect();this.src=null;this.onTransport?.()}
   for(const g of this.gains||[])g.disconnect();
   this.gains=[];
  }
@@ -140,6 +148,6 @@ export class Player{
    const g=c.createGain();g.gain.value=i===this.index+1?amp(p?p.offset+p.match:0):0;
    build(c,s,p).connect(g);g.connect(this.master);return g;
   });
-  this.src=s;this.start=c.currentTime-this.pos;s.start(0,this.pos);
+  this.src=s;this.start=c.currentTime-this.pos;s.start(0,this.pos);this.onTransport?.();
  }
 }

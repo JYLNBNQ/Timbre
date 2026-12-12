@@ -4,6 +4,8 @@ import {wearing,records,products,V,fit,classify} from './dsp.js';
 import {Player,demo} from './audio.js';
 const $=id=>document.getElementById(id), put=(id,text)=>$(id).textContent=text;
 const ctx=new AudioContext(),player=new Player(ctx,s=>put('audioInfo',s));
+import {Spectrum} from './spectrum.js';
+const spectrum=new Spectrum(player,$('chart'),$('spectrum'));
 const all=Array.from(records.values()),wearable=Array.from(products.values()).filter(h=>['x3','alba','m4','amiron','e700','h1i'].includes(h.headphoneId));
 const fmt=x=>x.toFixed(2),key=i=>String.fromCharCode(65+i),color=i=>['#91f3d5','#ffc07e','#baa7ff','#82c8ff','#ff9ab9','#eef18e','#ffa28a','#9bdeff','#d9e8a1'][i];
 const title=m=>products.get(m.headphoneId).displayName+(['mp','kadenz','x3'].includes(m.headphoneId)?' · '+m.mode:'');
@@ -91,9 +93,11 @@ function debug(p){
  put('parameters',p.info.label.replace(/[①②③④]/g,'').trim()+' · '+(match?'前 15 秒内选取高能量 5 秒 RMS 匹配，最大 ±5 dB':'仅中频对齐')+' · 公共前级 '+fmt(player.db)+' dB · '+m.rig+'。'+m.limitations);
 }
 function chart(){
- const c=$('chart');if(!c.clientWidth||hidden||!order.length)return;
+ const c=$('chart');if(!c.clientWidth||hidden||!order.length)return spectrum.clear();
  const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,3),p=selected();
- c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
+ c.width=w*d;c.height=h*d;const layer=()=>Object.assign(document.createElement('canvas'),{width:c.width,height:c.height});
+ const grid=layer(),lines=layer();
+ let g=grid.getContext('2d');g.scale(d,d);
  const series=pro()&&p?[[p.theoretical,'#b6c4d4',[5,4],'理论'],[p.safe,'#ffc174',[3,3],'工程'],[p.actual,color(active),[],'实际']]:order.map((q,i)=>[q?q.actual:new Float64Array(V.length),color(i),[],key(i)]);
  let top=9,bot=-15;
  if(!$('zoom').checked)for(const [a] of series)for(const v of a){top=Math.max(top,Math.ceil(v/3)*3);bot=Math.min(bot,Math.floor(v/3)*3)}
@@ -108,13 +112,14 @@ function chart(){
  g.textAlign='center';
  for(const f of [20,100,500,2000,6000,20000])g.fillText(f>=1000?f/1000+'k':String(f),X(f),h-6);
  $('legend').replaceChildren();
+ g=lines.getContext('2d');g.scale(d,d);
  g.save();g.beginPath();g.rect(X(20),8,X(20000)-X(20),h-32);g.clip();
  series.forEach(([a,col,dash,label],i)=>{
   g.strokeStyle=col;g.setLineDash(dash);g.lineWidth=pro()&&p?i===2?2.3:1.5:i===active?2.5:1.4;
   g.globalAlpha=pro()&&p||i===active?.98:.58;g.beginPath();V.forEach((f,j)=>g.lineTo(X(f),Y(a[j])));g.stroke();
   const el=document.createElement('span');el.style.color=col;el.textContent=(dash.length?'┄ ':'━ ')+label;$('legend').append(el);
  });
- g.restore();put('probe',$('zoom').checked?'超出范围的曲线已裁切，触摸查看原值':'横轴 Hz · 纵轴 dB · 触摸读数');
+ g.restore();spectrum.layers(grid,lines,X,h,d);put('probe',$('zoom').checked?'超出范围的曲线已裁切，触摸查看原值':'横轴 Hz · 纵轴 dB · 触摸读数');
  c.onpointermove=c.onpointerdown=e=>{
   const i=Math.min(V.length-1,Math.max(0,Math.round((e.clientX-c.getBoundingClientRect().left-32)/(w-49)*(V.length-1))));
   put('probe',Math.round(V[i])+' Hz · '+series.map(([a,col,dash,label])=>label+' '+fmt(a[i])).join(' / ')+' dB');
