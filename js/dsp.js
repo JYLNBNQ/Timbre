@@ -82,16 +82,16 @@ export function mid(x,y){
  }
  return v/2;
 }
-const mix=f=>{const t=clamp(log(f/4000)/log(1.5),0,1);return t*t*(3-2*t)};
-function piece(f,a,b,c,d){
- if(f<6000)return a+(b-a)*mix(f);
- if(f<10000)return b;
- if(f<16000)return b+(c-b)*log(f/10000)/log(1.6);
- return c+(d-c)*log(Math.min(20000,f)/16000)/log(1.25);
+function ramp(f,a,b){
+ if(f<=a)return 0;
+ if(f>=b)return 1;
+ const u=log(f/a)/log(b/a);
+ return u*u*(3-2*u);
 }
+const mix=f=>ramp(f,4000,6000);
 export function bounds(f){
- const u=piece(f,6,3,2,1.5),l=piece(f,-12,-9,-6,-4);
- return [Math.max(l,f>=16000?-4:f>=10000?-6:f>=6000?-9:-12),Math.min(u,f>=16000?1.5:f>=10000?2:f>=6000?3:6)];
+ const a=mix(f),b=ramp(f,6000,10000),c=ramp(f,10000,16000);
+ return [-12+3*a+3*b+2*c,6-3*a-b-.5*c];
 }
 export function design(a,b){
  const info=classify(a,b);if(!info.allowed)throw Error(info.label);
@@ -123,7 +123,7 @@ export function design(a,b){
  const width=m=>m.originalSmoothing.includes('1/12')?1/12:m.originalSmoothing.includes('1/24')?1/24:0;
  const native=Math.min(width(a),width(b));
  const smooth=F.map((f,i)=>{
-  const bw=f>=16000?1:f>=10000?.5:(1+3*mix(f))/12;
+  const bw=1/12+(0.49-1/12)*mix(f)+.18*ramp(f,6000,10000)+.33*ramp(f,10000,18000);
   const sd=Math.sqrt(Math.max(0,bw*bw-native*native))/2.35482;
   if(!sd)return theoretical[i];
   let num=0,den=0;
@@ -157,42 +157,68 @@ export function response(nodes,x,offset=0){
  if(!y.every(Number.isFinite))throw Error('超出可用奈奎斯特频带');
  return y;
 }
-const weight=f=>f<500?1:f<2000?1.5:f<4000?1.3:f<6000?.8:f<10000?.5:f<16000?.25:.1;
+const weight=f=>f<500?1:f<2000?1.5:f<4000?1.3:f<6000?1:1.15;
 function optimize(ctx,safe,alt){
- const ps=[],ns=[],basis=[],parts=[],sum=new Float64Array(F.length);
+ const ps=[],ns=[],basis=[];
+ const rate=ctx.sampleRate;
+ const x=Float64Array.from([0].concat(Array.from(F),[rate/2]));
+ const goal=pchip(F,safe,F), y=Float64Array.from([goal[0]].concat(Array.from(goal),[goal[goal.length-1]]));
+ const limits=Array.from(x,bounds),weights=x.map(weight);
+ weights[0]=weights[x.length-1]=.05;
+ const sum=new Float64Array(x.length);
+ function center(v){
+  const m=mid(F,v.subarray(1,-1));
+  return v.map(z=>z-m);
+ }
  function insert(type,f,q){
   const p={type,f,q,g:0},b=node(ctx,p);b.gain.value=1;
-  ps.push(p);ns.push(b);basis.push(one(b,F));parts.push(new Float64Array(F.length));b.gain.value=0;
+  ps.push(p);ns.push(b);basis.push(center(one(b,x)));b.gain.value=0;
  }
- insert('lowshelf',alt?64:45,1);
- for(const f of grid(18,alt?21:26,alt?3860:3930))insert('peaking',f,f<100?2.2:alt?2.35:2.65);
- insert('peaking',4670,1.6);insert('peaking',5500,1.15);insert('peaking',7100,1);
- insert('peaking',9600,.75);insert('highshelf',12100,1);
- const weights=F.map(weight),limits=Array.from(F,bounds);
- for(let pass=0;pass<70;pass++){
-  const bias=mid(F,sum);
-  for(let step=0;step<ps.length;step++){
-   const j=pass%2?ps.length-step-1:step,p=ps[j],u=basis[j];
-   let dot=0,norm=.015;
-   for(let i=0;i<F.length;i++){
-    const v=sum[i]-bias,[lo,hi]=limits[i],over=v>hi?v-hi:v<lo?v-lo:0;
-    const w=weights[i],pen=over?Math.min(90,pass*2):0;
-    dot+=u[i]*((safe[i]-v)*w-pen*over);norm+=u[i]*u[i]*(w+pen);
+ insert('lowshelf',alt?55:45,1);
+ for(const f of grid(18,alt?22:26,alt?3860:3930))insert('peaking',f,f<100?2.2:alt?2.35:2.65);
+ insert('peaking',4650,1.8);insert('peaking',5480,1.25);
+ for(const f of [6200,7320,8650,10100,12100,14500,17500])insert('peaking',f,f<10000?1.18:.80);
+ insert('highshelf',alt?14600:16300,1);
+ // Re-linearize from real Web Audio responses, penalizing only violations.
+ for(let pass=0;pass<18;pass++){
+  const n=ps.length,N=x.length;
+  const g=ps.map(p=>p.g),rhs=new Float64Array(n),A=Array.from({length:n},()=>new Float64Array(n));
+  for(let k=0;k<N;k++){
+   const [l,h]=limits[k],v=sum[k],violation=v-clamp(v,l+.012,h-.012);
+   const pen=violation?Math.min(500,pass*pass*3):0;
+   const w=weights[k]+pen,d=(y[k]-v)*weights[k]-pen*violation;
+   for(let i=0;i<n;i++){
+    const a=basis[i][k];rhs[i]+=d*a;
+    for(let j=0;j<=i;j++)A[i][j]+=a*w*basis[j][k];
    }
-   const [low,high]=bounds(p.f);
-   p.g=clamp(p.g+.9*(dot-.004*p.g)/norm,low,high);
-   ns[j].gain.value=p.g;
-   const fresh=one(ns[j],F);
-   for(let i=0;i<F.length;i++)sum[i]+=fresh[i]-parts[j][i];
-   parts[j]=fresh;
   }
-  if([8,15,22,29,36,43,50,57].includes(pass)){
-   let best=-1,score=.17;const drift=mid(F,sum);
-   for(let i=0;F[i]<4000;i++){
-    const x=F[i],v=Math.abs(safe[i]-sum[i]+drift)*weights[i];
-    if(v>score&&!ps.some(p=>Math.abs(log(p.f/x))<.094)){score=v;best=x}
+  for(let i=0;i<n;i++){
+   for(let j=0;j<i;j++)A[j][i]=A[i][j];
+   A[i][i]+=.012;rhs[i]-=.003*g[i];
+  }
+  const dg=new Float64Array(n);
+  for(let step=0;step<36;step++)for(let z=0;z<n;z++){
+   const i=step%2?n-z-1:z;
+   let t=rhs[i];for(let j=0;j<n;j++)t-=A[i][j]*dg[j];
+   const [l,h]=bounds(ps[i].f);
+   dg[i]=clamp(dg[i]+t/A[i][i],l-g[i],h-g[i]);
+  }
+  sum.fill(0);
+  for(let j=0;j<n;j++){
+   const p=ps[j],b=ns[j];
+   p.g=g[j]+dg[j]*.83;
+   b.gain.value=p.g;
+   const fresh=center(one(b,x));
+   if(Math.abs(p.g)>.02)basis[j]=fresh.map(v=>v/p.g);
+   for(let k=0;k<N;k++)sum[k]+=fresh[k];
+  }
+  if([2,5,8].includes(pass)){
+   let best=0,score=.12;
+   for(let i=1;x[i]<4000;i++){
+    const v=Math.abs(y[i]-sum[i])*weights[i];
+    if(v>score&&!ps.some(p=>Math.abs(log(p.f/x[i]))<.08)){score=v;best=x[i]}
    }
-   if(best>0)insert('peaking',best,best<100?3:4.6);
+   if(best)insert('peaking',best,best<100?3:4.6);
   }
  }
  return {ps,ns};
@@ -243,7 +269,7 @@ function trial(ctx,a,b,alt){
   if(k===11)throw Error('增益约束未收敛，已阻止播放');
   ps.forEach((p,i)=>{p.g*=ratio*.998;ns[i].gain.value=p.g});
  }
- const theoretical=pchip(F,d.theoretical,V),safe=pchip(F,d.safe,V),actual=response(ns,V,offset);
+ const theoretical=pchip(F,d.theoretical,V),safe=pchip(F,d.safe,V).map((v,i)=>{const [l,h]=bounds(V[i]);return clamp(v,l,h)}),actual=response(ns,V,offset);
  return {id:b.measurementId,wear:a.measurementId,rate:ctx.sampleRate,info:d.info,ps,offset,peak,cut,theoretical,safe,actual,mid:mid(V,actual),metrics:errors(theoretical,safe,actual)};
 }
 export function preamp(profiles){
