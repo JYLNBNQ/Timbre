@@ -116,6 +116,23 @@ function chart(){
  const X=f=>32+Math.log10(f/20)/3*(w-49),Y=v=>8+(top-v)/(top-bot)*(h-32);
  g.fillStyle='#203448';g.fillRect(X(6000),8,X(20000)-X(6000),h-32);
  g.fillStyle='#193338';g.fillRect(X(500),8,X(2000)-X(500),h-32);
+ // Static grid only. Share the band strip's edges and the chart's log scale.
+ g.save();
+ g.lineWidth=1;
+ for(const [frequencies,ink] of [
+  [[40,100,1000,4000,16000],'rgba(142,172,191,.16)'],
+  [edges,'rgba(142,172,191,.35)']
+ ]){
+  g.strokeStyle=ink;
+  g.beginPath();
+  for(const f of frequencies){
+   const x=X(f);
+   g.moveTo(x,8);
+   g.lineTo(x,h-24);
+  }
+  g.stroke();
+ }
+ g.restore();
  g.font='11px system-ui';g.fillStyle='#acc2d4';
  const tick=3*Math.ceil((top-bot)/24);
  for(let v=Math.ceil(bot/tick)*tick;v<=top;v+=tick){
