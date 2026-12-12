@@ -35,7 +35,7 @@ export async function run(rates,wear=x){
     assert(fresh.every((v,i)=>{const [lo,hi]=bounds(V[i]);return v>=lo-.001&&v<=hi+.001&&Math.abs(v-p.actual[i])<.0001}),'增益限制');
     assert(preamp([p])+p.peak<=-1.499,'安全余量');
     max=Math.max(max,p.metrics[1].fit);
-    result.push([rate,a.measurementId,b.measurementId,p.metrics[1].fit,p.metrics[0].fit,p.metrics[0].total,p.mid,p.peak,p.cut,p.metrics[6].fit]);
+    result.push([rate,a.measurementId,b.measurementId,p.metrics[1].fit,p.metrics[0].fit,p.metrics[0].total,p.mid,p.peak,p.cut,p.metrics[6].fit,p.ps.length]);
     if(result.length%4===0)await new Promise(r=>setTimeout(r,0));
    }
    if(view)view.textContent+=rate+' Hz · '+(['m4','alba','amiron'].includes(a.headphoneId)?products.get(a.headphoneId).displayName+' / '+a.source:a.mode||a.headphoneId)+' · '+dest.length+' 组 · 核心拟合最大 '+max.toFixed(3)+' dB\n';

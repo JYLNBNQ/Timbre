@@ -81,7 +81,7 @@ export class Spectrum {
      const {k,weight}=bins[j];
      power+=weight*(10**(left[k]/10)+10**(right[k]/10))*.5;
     }
-    value=Math.max(value,Math.min(1,(10*Math.log10(power)+90)/78));
+    value=Math.max(value,Math.min(1,(10*Math.log10(power)+64)/48));
    }
    this.level[i]=value<.002?0:value;
    if(!this.level[i])continue;

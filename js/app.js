@@ -8,7 +8,7 @@ import {Spectrum} from './spectrum.js';
 const spectrum=new Spectrum(player,$('chart'),$('spectrum'));
 const all=Array.from(records.values()),wearable=Array.from(products.values()).filter(h=>['x3','alba','m4','amiron','e700','h1i'].includes(h.headphoneId));
 const fmt=x=>x.toFixed(2),key=i=>String.fromCharCode(65+i),color=i=>['#91f3d5','#ffc07e','#baa7ff','#82c8ff','#ff9ab9','#eef18e','#ffa28a','#9bdeff','#d9e8a1'][i];
-const title=m=>products.get(m.headphoneId).displayName+(['mp','kadenz','x3'].includes(m.headphoneId)?' · '+m.mode:'');
+const title=m=>products.get(m.headphoneId).displayName+(['falcon','mp','kadenz','x3'].includes(m.headphoneId)?' · '+m.mode:'');
 const choices=all.filter(m=>m.headphoneId!=='x3'||m.mode==='丹拿特调').sort((a,b)=>title(a).localeCompare(title(b),'en',{sensitivity:'base',numeric:true})||a.source.localeCompare(b.source));
 const defaultIds=['alba','mp','m4','amiron'].map((id,i)=>all.find(m=>m.headphoneId===id&&(i!==1||m.mode==='金管')).measurementId);
 let ids=defaultIds,draft=[],profiles=[],order=[],active=-1,hidden=false,match=true,job=0,pending=0,prior=new Map();
@@ -59,7 +59,7 @@ function dialog(){
  $('choices').replaceChildren();
  for(const m of choices){
   const id=m.measurementId,on=draft.includes(id),a=worn(),info=classify(a,m);
-  const alias={mp:'海帝思',m4:'森海塞尔 馒头',m5:'森海塞尔 馒头',amiron:'拜雅 阿米罗 铜版',kadenz:'水月雨 终章'};
+  const alias={falcon:'达音科 隼u 隼ultra 隼 隼 ultra',mp:'海帝思',m4:'森海塞尔 馒头',m5:'森海塞尔 馒头',amiron:'拜雅 阿米罗 铜版',kadenz:'水月雨 终章'};
   if(!(title(m)+' '+m.source+' '+m.rig+' '+(alias[m.headphoneId]||'')).toLowerCase().includes(q))continue;
   const b=row('choices',on?'✓':'+',title(m),m.source,()=>{
    draft=on?draft.filter(k=>k!==id):draft.concat(id);dialog();
@@ -92,6 +92,18 @@ function debug(p){
  const m=records.get(p.id);
  put('parameters',p.info.label.replace(/[①②③④]/g,'').trim()+' · '+(match?'前 15 秒内选取高能量 5 秒 RMS 匹配，最大 ±5 dB':'仅中频对齐')+' · 公共前级 '+fmt(player.db)+' dB · '+m.rig+'。'+m.limitations);
 }
+const edges=[20,60,200,500,2000,6000,10000,20000];
+const bands=$('bands');
+bands.style.gridTemplateColumns=edges.slice(1).map((f,i)=>Math.log(f/edges[i])+'fr').join(' ');
+for(const labels of [
+ ['极低频','低频','中低频','中频','中高频','高频','超高频'],
+ ['大鼓·极低频','贝斯·男低音','人声厚度','人声·乐器核心','咬字·清晰度','齿音·亮感','镲片·空气感']
+])labels.forEach((label,i)=>{
+ const cell=document.createElement('span');
+ cell.textContent=label;
+ cell.title=edges[i]+'–'+edges[i+1]+' Hz · '+label;
+ bands.append(cell);
+});
 function chart(){
  const c=$('chart');if(!c.clientWidth||hidden||!order.length)return spectrum.clear();
  const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,3),p=selected();
@@ -110,7 +122,18 @@ function chart(){
   g.fillText(String(v),3,Y(v)+4);g.strokeStyle=v?'#314354':'#8eacbf';g.beginPath();g.moveTo(32,Y(v));g.lineTo(w-17,Y(v));g.stroke()
  }
  g.textAlign='center';
- for(const f of [20,100,500,2000,6000,20000])g.fillText(f>=1000?f/1000+'k':String(f),X(f),h-6);
+ const ticks=[20,40,60,100,200,500,1000,2000,4000,6000,10000,16000,20000];
+ const occupied=[];
+ for(const f of [20,20000,1000,100,6000,500,2000,60,200,10000,4000,40,16000]){
+  const label=f>=1000?f/1000+'k':String(f);
+  const x=X(f),size=g.measureText(label).width/2;
+  if(occupied.some(([u,r])=>Math.abs(x-u)<r+size+4))continue;
+  occupied.push([x,size]);
+  g.fillText(label,x,h-6);
+ }
+ g.strokeStyle='#506579';g.lineWidth=.8;g.beginPath();
+ for(const f of ticks){g.moveTo(X(f),h-24);g.lineTo(X(f),h-20)}
+ g.stroke();
  $('legend').replaceChildren();
  g=lines.getContext('2d');g.scale(d,d);
  g.save();g.beginPath();g.rect(X(20),8,X(20000)-X(20),h-32);g.clip();

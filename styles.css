@@ -39,3 +39,20 @@ dialog::backdrop{background:#000a}#choices{overflow:auto;flex:1;margin-bottom:12
 #hint{font-size:12px;color:#96a9b9}#technical{margin:14px 4px}#confidence{color:var(--muted)}
 #list button{padding:7px 9px}#list button span{flex:1;display:flex;justify-content:space-between;gap:5px;align-items:center}#list small{text-align:right;font-size:11px;flex-shrink:0}
 #tabs button{min-width:36px}#audioInfo:empty,#status:empty{display:none}
+
+#bands{display:grid;margin:0 17px 8px 32px;container-type:inline-size;row-gap:2px;grid-auto-rows:auto}
+#bands span{display:grid;place-items:center;text-align:center;min-width:0;font:500 11px/1.35 system-ui,sans-serif;padding:4px 0;color:var(--tone);background:color-mix(in srgb,var(--tone) 17%,#101b28)}
+#bands span:nth-child(n+8){background:color-mix(in srgb,var(--tone) 8%,#101b28);color:#c5d1dd;word-break:break-all;text-wrap:balance}
+#bands span:nth-child(7n+1){--tone:#b5bbef}
+#bands span:nth-child(7n+2){--tone:#99c9ea}
+#bands span:nth-child(7n+3){--tone:#8ed5cf}
+#bands span:nth-child(7n+4){--tone:#addab2}
+#bands span:nth-child(7n+5){--tone:#e7cf95}
+#bands span:nth-child(7n+6){--tone:#efb697}
+#bands span:nth-child(7n){--tone:#dfb2d5}
+@container (max-width:440px){
+ #bands span:nth-child(n+8){writing-mode:vertical-rl;white-space:nowrap;justify-self:stretch;align-self:stretch;letter-spacing:1px}
+}
+@container (max-width:320px){
+ #bands span:nth-child(-n+7){writing-mode:vertical-rl;white-space:nowrap;letter-spacing:1px}
+}

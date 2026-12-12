@@ -1,8 +1,8 @@
 <!doctype html>
 <!-- index.html -->
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>听色 · Timbre 2.2.4</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>听色 · Timbre 2.2.5</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head>
 <body><main>
-<header><b><i>◖◗</i> 听色 <span>TIMBRE / 2.2.4</span></b><small id="rate">本地处理</small></header>
+<header><b><i>◖◗</i> 听色 <span>TIMBRE / 2.2.5</span></b><small id="rate">本地处理</small></header>
 <section>
 <div class="row"><label for="wear">我戴的耳机</label><button id="choose">＋ 选择目标</button></div>
 <div class="row"><select id="wear"></select><select id="mode" aria-label="X3 调音模式"></select></div>
@@ -11,7 +11,8 @@
 <div class="row"><small id="confidence"></small><label><input type="checkbox" id="pro">专业视图</label></div>
 <div id="panel">
 <canvas id="chart" aria-label="对数频率响应对比图"></canvas>
-<div class="row" id="scaleRow"><label><input type="checkbox" id="spectrum" checked>频谱律动</label><label><input type="checkbox" id="zoom">聚焦 −15 至 +9 dB</label></div><div id="legend"></div><small id="probe"></small>
+<div id="bands" aria-label="频段与听感示例"></div>
+<div class="row" id="scaleRow"><label><input type="checkbox" id="spectrum" checked>频谱律动</label><label><input type="checkbox" id="zoom" checked>聚焦 −15 至 +9 dB</label></div><div id="legend"></div><small id="probe"></small>
 <div id="debug"><div id="stats"></div>
 
 </div></div>
