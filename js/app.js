@@ -4,7 +4,7 @@ import {wearing,records,products,V,fit,classify} from './dsp.js';
 import {Player,demo} from './audio.js';
 const $=id=>document.getElementById(id), put=(id,text)=>$(id).textContent=text;
 const ctx=new AudioContext(),player=new Player(ctx,s=>put('audioInfo',s));
-const all=Array.from(records.values()),wearable=Array.from(products.values()).filter(h=>['x3','m4','e700','h1i'].includes(h.headphoneId));
+const all=Array.from(records.values()),wearable=Array.from(products.values()).filter(h=>['x3','alba','m4','e700','h1i'].includes(h.headphoneId));
 const fmt=x=>x.toFixed(2),key=i=>String.fromCharCode(65+i),color=i=>['#91f3d5','#ffc07e','#baa7ff','#82c8ff','#ff9ab9','#eef18e','#ffa28a','#9bdeff','#d9e8a1'][i];
 const title=m=>products.get(m.headphoneId).displayName+(['mp','kadenz','x3'].includes(m.headphoneId)?' · '+m.mode:'');
 const choices=all.filter(m=>m.headphoneId!=='x3'||m.mode==='丹拿特调').sort((a,b)=>title(a).localeCompare(title(b),'en',{sensitivity:'base',numeric:true})||a.source.localeCompare(b.source));
@@ -22,6 +22,7 @@ function row(id,code,text,sub,fn,on,ink){
  tag.textContent=code;s.textContent=text;small.textContent=sub;s.append(small);b.append(tag,s);return b;
 }
 const modes={x3:all.find(m=>m.headphoneId==='x3'&&m.mode==='丹拿特调').measurementId,
+ alba:all.find(m=>m.headphoneId==='alba'&&m.sourceId==='ag').measurementId,
  m4:all.find(m=>m.headphoneId==='m4'&&m.sourceId==='bk').measurementId};
 function persist(){
  try{localStorage.setItem('timbre-local-222',JSON.stringify([$('wear').value,modes,ids,match]))}catch{}
@@ -29,9 +30,9 @@ function persist(){
 function redrawModes(){
  const h=$('wear').value,mode=$('mode');
  mode.replaceChildren();
- mode.setAttribute('aria-label',h==='m4'?'Momentum 4 测量来源':'X3 调音模式');
+ mode.setAttribute('aria-label',h==='m4'?'Momentum 4 测量来源':h==='alba'?'Meze Alba 测量来源':'X3 调音模式');
  for(const m of all.filter(r=>r.headphoneId===h)){
-  const label=h==='m4'?(m.sourceId==='bk'?'RTINGS · 5128':m.source):m.mode;
+  const label=h==='m4'?(m.sourceId==='bk'?'RTINGS · 5128':m.source):h==='alba'?m.source:m.mode;
   mode.add(new Option(label,m.measurementId));
  }
  if(modes[h])mode.value=modes[h];
@@ -153,7 +154,7 @@ async function refresh(){
  const began=performance.now(),ticket=++job,a=worn(),resume=Boolean(player.src);
  player.reset();profiles=[];order=[];hidden=false;revealed=false;persist();choose(-1);
  $('mode').hidden=Boolean(a.estimated);
- put('hint',a.estimated?'使用平均基准估算':a.headphoneId==='m4'?'请关闭自定义 EQ 和个性化音效':'请同步耳机原厂 EQ，关闭个性化音效');
+ put('hint',a.estimated?'使用平均基准估算':a.headphoneId==='m4'?'请关闭自定义 EQ 和个性化音效':a.headphoneId==='alba'?'有线直推 · 请关闭系统 EQ 和音效':'请同步耳机原厂 EQ，关闭个性化音效');
  $('play').disabled=true;$('choose').disabled=true;playLabel();put('status',a?'正在拟合并检查音频峰值…':'正在准备原音');
  try{
   const next=[];
