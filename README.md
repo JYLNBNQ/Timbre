@@ -1,4 +1,7 @@
-# 听色 Timbre 2.2.1 · 本地交叉验收版
+# 听色 Timbre 2.2.1
+
+> 🎧 **在线试听（手机 / 电脑直接打开）**：https://jylnbnq.github.io/Timbre/
+> 🧪 **交叉验收测试页**：https://jylnbnq.github.io/Timbre/check.html
 
 ## 运行
 
