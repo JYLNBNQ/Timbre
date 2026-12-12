@@ -1,23 +1,19 @@
 <!doctype html>
 <!-- index.html -->
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>听色 · Timbre 2.2</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>听色 · Timbre 2.2.1</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head>
 <body><main>
-<header><b><i>◖◗</i> 听色 <span>TIMBRE / 2.2</span></b><small id="rate">本地处理</small></header>
+<header><b><i>◖◗</i> 听色 <span>TIMBRE / 2.2.1</span></b><small id="rate">本地处理</small></header>
 <section>
 <div class="row"><label for="wear">我戴的耳机</label><button id="choose">＋ 选择目标</button></div>
 <div class="row"><select id="wear"></select><select id="mode" aria-label="X3 调音模式"></select></div>
 <small id="hint"></small>
 <div id="tabs"></div><h2 id="current"></h2>
-<div class="row"><small id="confidence"></small><label><input type="checkbox" id="pro" checked>专业视图</label></div>
+<div class="row"><small id="confidence"></small><label><input type="checkbox" id="pro">专业视图</label></div>
 <div id="panel">
 <canvas id="chart" aria-label="对数频率响应对比图"></canvas>
 <div class="row" id="scaleRow"><small>增益 · dB</small><label><input type="checkbox" id="zoom">聚焦 −15 至 +9 dB</label></div><div id="legend"></div><small id="probe"></small>
 <div id="debug"><div id="stats"></div>
-<details><summary>分频段误差与算法说明</summary><div id="metrics"></div>
-<p>对数等距 2049 点，RMSE = √[Σ(实际值 − 参考值)² / N]。总误差对比理论与实际，拟合误差对比工程与实际，约束偏差对比理论与工程。峰差为实际相对理论的最大绝对偏差。单位 dB。</p>
-<p>曲线取自真实 Biquad 节点的稳态合成响应，包含中频校正，不含公共前级、音乐匹配及应急保护。500 Hz–2 kHz 对齐，6 kHz 以上仅拟合宽带趋势。灰蓝阴影标记高频区。</p>
-<div id="filters"></div></details>
-<details><summary>测量记录与 Target 溯源</summary><div id="refs"></div></details>
+
 </div></div>
 <div id="list"></div>
 <div class="row"><button id="blind">随机盲听</button><button id="match">✓ 电平匹配</button></div>
@@ -26,8 +22,12 @@
 <section><div class="row"><strong id="track"></strong><small id="time"></small></div>
 <input type="range" id="seek" min="0" max="12" step=".01" value="0" aria-label="进度">
 <div class="row"><button class="go" id="play">▶ 播放</button><select id="demo" aria-label="内置音源"><option>粉噪</option><option>对数扫频</option><option>合成和弦</option></select></div>
-<label for="file">本地音乐 · 仅在浏览器解码</label><input id="file" type="file" accept="audio/*,.flac,.wav,.m4a,.mp3,.ogg">
+<div class="upload"><button id="browse">选择本地音乐</button><span id="filename" aria-live="polite">使用内置音源</span></div><input hidden id="file" type="file" accept="audio/*,.flac,.wav,.m4a,.mp3,.ogg">
 <small id="audioInfo"></small></section>
-<footer>仅反映音色／频响趋势，不含解析、声场、动态与失真。<br>跨库目标曲线有各自的偏好假设，拟合误差不代表实物还原率。请从低音量开始试听。<br><a href="check.html">运行交叉验收</a> · <a href="validation.csv">逐项结果</a></footer>
+<details id="technical" hidden><summary>分频段误差与算法说明</summary><p id="parameters"></p><div id="metrics"></div>
+<p>对数等距 2049 点，RMSE = √[Σ(实际值 − 参考值)² / N]。总误差对比理论与实际，拟合误差对比工程与实际，约束偏差对比理论与工程。峰差为实际相对理论的最大绝对偏差。单位 dB。</p>
+<p>曲线取自真实 Biquad 节点的稳态合成响应，包含中频校正，不含公共前级、音乐匹配及应急保护。500 Hz–2 kHz 对齐，6 kHz 以上仅拟合宽带趋势。灰蓝阴影标记高频区。</p>
+<div id="filters"></div></details>
+<footer>仅反映音色／频响趋势，不含解析、声场、动态与失真。<br>请从低音量开始试听。<br><a href="check.html">运行交叉验收</a> · <a href="validation.csv">逐项结果</a></footer>
 <dialog id="picker"><div class="row"><strong>选择目标耳机</strong><button id="cancel">取消</button></div><input type="search" id="query" placeholder="品牌、型号、来源或导管" aria-label="搜索目标"><div id="choices"></div><div class="row"><button id="clear">清空</button><button class="go" id="save">完成</button></div></dialog>
 </main><script type="module" src="js/app.js"></script></body></html>

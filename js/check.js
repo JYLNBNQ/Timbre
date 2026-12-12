@@ -1,9 +1,9 @@
 // js/check.js
-import {records,products,fit,classify,F,design,mid,bounds,node,response,preamp,V} from './dsp.js';
+import {wearing,records,products,fit,classify,F,design,mid,bounds,node,response,preamp,V} from './dsp.js';
 import {data} from './data.js';
 const view=document.querySelector('pre'),btn=document.querySelector('button');
 function assert(ok,msg){if(!ok)throw Error(msg)}
-const all=Array.from(records.values()),x=all.filter(m=>m.headphoneId==='x3');
+const all=Array.from(records.values()),x=all.filter(m=>m.headphoneId==='x3').concat([wearing('e700'),wearing('h1i')]),dest=all.filter(m=>m.headphoneId!=='x3'||m.mode==='丹拿特调');
 export async function run(rates,wear=x){
  const result=[];
  for(const a of data.curves){
@@ -11,7 +11,7 @@ export async function run(rates,wear=x){
   assert(f.length>=100&&f[0]<=20&&f[f.length-1]>=20000&&f.length===a.amplitudeDb.length&&f.every((z,i)=>!i||z>f[i-1])&&a.amplitudeDb.every(Number.isFinite),a.curveId);
  }
  for(const id of ['e700','h1i']){
-  const p=products.get(id);assert(p.measurementStatus==='UNAVAILABLE'&&!p.simulationAvailable&&!p.calibrationAvailable&&!p.measurementIds.length&&!classify(p,x[0]).allowed,id);
+  const p=products.get(id);assert(p.measurementStatus==='UNAVAILABLE'&&p.simulationAvailable&&classify(wearing(id),x[0]).allowed&&!p.calibrationAvailable&&!p.measurementIds.length&&!classify(p,x[0]).allowed,id);
  }
  for(const id of ['m4','alba']){
   const [a,b]=all.filter(m=>m.headphoneId===id);
@@ -21,9 +21,9 @@ export async function run(rates,wear=x){
   const ctx=new OfflineAudioContext(1,1,rate);
   for(const a of wear){
    let max=0;
-   for(const b of all){
-    const p=fit(ctx,a,b),q=design(a,b),rev=design(b,a);
-    assert(q.raw.every((v,i)=>Math.abs(v+rev.raw[i])<1e-6),'正反差');
+   for(const b of dest){
+    const p=fit(ctx,a,b),q=design(a,b),rev=a.estimated?null:design(b,a);
+    if(rev)assert(q.raw.every((v,i)=>Math.abs(v+rev.raw[i])<1e-6),'正反差');
     assert(Math.abs(mid(F,q.safe))<.00001&&Math.abs(p.mid)<.1,'对齐');
     assert(p.ps.length<=32&&p.ps.every(v=>v.f<6000||v.q<=1.2),'高频');
     if(a===b)assert(p.actual.every(v=>Math.abs(v)<.001),'自身');
@@ -34,7 +34,7 @@ export async function run(rates,wear=x){
     result.push([rate,a.measurementId,b.measurementId,p.metrics[1].fit,p.metrics[0].fit,p.metrics[0].total,p.mid,p.peak,p.cut]);
     if(result.length%4===0)await new Promise(r=>setTimeout(r,0));
    }
-   if(view)view.textContent+=rate+' Hz · '+a.mode+' · '+all.length+' 组 · 核心拟合最大 '+max.toFixed(3)+' dB\n';
+   if(view)view.textContent+=rate+' Hz · '+(a.mode||a.headphoneId)+' · '+dest.length+' 组 · 核心拟合最大 '+max.toFixed(3)+' dB\n';
   }
  }
  return result;

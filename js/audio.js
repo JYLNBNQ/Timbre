@@ -27,12 +27,33 @@ export function demo(ctx,which){
  }
  return b;
 }
-function analyze(buf,skip=0){
+// Scan the first 15 s, render only the most energetic contiguous 5 s.
+function sampleWindow(buf){
+ const sr=buf.sampleRate,n=Math.min(buf.length,15*sr),size=Math.min(n,5*sr);
+ const sums=new Float64Array(Math.ceil(n/sr));let peak=0;
+ for(let c=0;c<buf.numberOfChannels;c++){
+  const y=buf.getChannelData(c);
+  for(let j=0;j<sums.length;j++){
+   const end=Math.min(n,(j+1)*sr);let energy=0;
+   for(let k=j*sr;k<end;k++){const v=y[k];energy+=v*v;peak=Math.max(peak,Math.abs(v))}
+   sums[j]+=energy;
+  }
+ }
+ let best=-1,start=0;
+ for(let j=0;j*sr+size<=n;j++){
+  let e=0;
+  for(let i=j;i<Math.min(sums.length,j+5);i++)e+=sums[i];
+  if(e>best){best=e;start=j*sr}
+ }
+ return {length:size,start,peak,energy:best};
+}
+function analyze(buf){
  let energy=0,peak=0;
  for(let j=0;j<buf.numberOfChannels;j++){
   const z=buf.getChannelData(j);
-  for(let i=skip;i<z.length;i++){
-   const v=z[i];if(i<buf.sampleRate*25)energy+=v*v;
+  const n=Math.min(z.length,buf.sampleRate*15);
+  for(let i=0;i<n;i++){
+   const v=z[i];energy+=v*v;
    peak=Math.max(peak,Math.abs(v));
   }
  }
@@ -72,26 +93,30 @@ export class Player{
  reset(){this.generation++;this.stop();this.profiles=[];this.ready=false;this.index=-1;this.extra=0}
  async prepare(profiles,match){
   this.reset();
-  const token=this.generation,buf=this.buf,c=this.ctx,ref=analyze(buf);
+  const token=this.generation,buf=this.buf,c=this.ctx,ref=sampleWindow(buf);
   this.profiles=profiles;
   await this.guard;
-  for(const p of profiles){
-   if(token!==this.generation)return false;
-   if(p.sound!==buf){
-    let peak=0,energy=0;
-    const sr=c.sampleRate;
-    for(let start=0;start<buf.length;start+=30*sr){
-     const from=Math.max(0,start-sr),end=Math.min(buf.length,start+30*sr);
-     const off=new OfflineAudioContext(buf.numberOfChannels,end-from,sr);
-     const s=off.createBufferSource();s.buffer=buf;
-     build(off,s,p).connect(off.destination);s.start(0,from/sr);
-     const result=analyze(await off.startRendering(),start-from);
-     if(token!==this.generation)return false;
-     if(!start)energy=result.energy;
-     peak=Math.max(peak,result.peak);
-    }
-    p.energy=energy*amp(2*p.offset);p.max=peak*amp(p.offset);p.sound=buf;
+  if(token!==this.generation)return false;
+  const length=ref.length;
+  const todo=profiles.filter(p=>p.sound!==buf);
+  if(todo.length){
+   const n=buf.numberOfChannels;
+   const clip=c.createBuffer(n,length,c.sampleRate);
+   for(let ch=0;ch<n;ch++)clip.copyToChannel(buf.getChannelData(ch).subarray(ref.start,ref.start+length),ch);
+   for(let j=0;j<todo.length;j+=4){
+    if(token!==this.generation)return false;
+    await Promise.all(todo.slice(j,j+4).map(async p=>{
+     const off=new OfflineAudioContext(n,length,c.sampleRate);
+     const s=off.createBufferSource();s.buffer=clip;
+     build(off,s,p).connect(off.destination);s.start();
+     const r=analyze(await off.startRendering());
+     if(token!==this.generation)return;
+     p.energy=r.energy*amp(2*p.offset);p.max=r.peak*amp(p.offset);p.sound=buf;
+    }));
    }
+  }
+  if(token!==this.generation)return false;
+  for(const p of profiles){
    p.match=match&&ref.energy>1e-12&&p.energy>1e-12?Math.min(5,Math.max(-5,10*Math.log10(ref.energy/p.energy))):0;
    p.trackPeak=20*Math.log10(Math.max(1e-9,p.max))+p.match;
   }

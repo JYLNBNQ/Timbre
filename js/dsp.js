@@ -41,10 +41,24 @@ function read(id){
  const a=pchip(c.frequencyHz,c.amplitudeDb,F);
  cache.set(id,a);return a;
 }
+export function wearing(id,mode){
+ const h=products.get(id);
+ if(!h)return null;
+ if(!h.estimateOnly)return records.get(mode)?.headphoneId===id?records.get(mode):null;
+ const ref=data.wearingReferences.find(r=>r.referenceId===h.wearingReference&&r.formFactor===h.formFactor);
+ if(!ref||!ref.targetIds.length)return null;
+ return {measurementId:'estimate-'+id,headphoneId:id,formFactor:h.formFactor,estimated:true,originalSmoothing:'unknown',reference:ref,targetId:ref.referenceId};
+}
 export function classify(a,b){
  const blocked={level:4,label:'④ 暂无实测曲线 / 不可校准',allowed:false};
  for(const m of [a,b]){
+  if(m===a&&m?.estimated&&products.get(m.headphoneId)?.estimateOnly&&m.reference===data.wearingReferences[0])continue;
   if(!m||!products.get(m.headphoneId)?.simulationAvailable||!records.has(m.measurementId)||!curves.has(m.rawCurveId))return blocked;
+ }
+ if(a.estimated){
+  const t=targets.get(b.targetId);
+  if(!t||t.rigId!==b.rigId||!curves.has(t.curveId)||!a.reference.targetIds.every(id=>curves.has(targets.get(id)?.curveId)))return blocked;
+  return {allowed:true,level:4,cross:true,estimated:true,label:'使用平均基准估算'};
  }
  const cross=a.sourceId!==b.sourceId||a.rigId!==b.rigId||a.dataRepresentation!==b.dataRepresentation;
  const shape=a.formFactor!==b.formFactor;
@@ -81,11 +95,28 @@ export function bounds(f){
 }
 export function design(a,b){
  const info=classify(a,b);if(!info.allowed)throw Error(info.label);
+ // Center each rig reference on its own 500–2000 Hz mean. Below 200 Hz
+ // both references use the same shelf. Fade back to native from 200 to 500 Hz.
+ function normalize(r,t){
+  const center=mid(F,t);
+  return r.map((v,i)=>{
+   const u=clamp(log(F[i]/200)/log(2.5),0,1);
+   const blend=u*u*(3-2*u);
+   const shelf=5/(1+(F[i]/110)**2);
+   return v-center-(1-blend)*shelf-blend*(t[i]-center);
+  });
+ }
  function deviation(m){
+  if(m.estimated){
+   const ts=m.reference.targetIds.map(id=>read(targets.get(id).curveId));
+   const avg=new Float64Array(F.length);
+   for(const t of ts){const mu=mid(F,t);t.forEach((v,i)=>avg[i]+=(v-mu)/ts.length)}
+   return normalize(avg,avg);
+  }
   const r=read(m.rawCurveId);
   if(!info.cross)return r;
   const t=read(targets.get(m.targetId).curveId);
-  return r.map((v,i)=>v-t[i]);
+  return normalize(r,t);
  }
  const w=deviation(a),d=deviation(b),raw=d.map((v,i)=>v-w[i]),mu=mid(F,raw);
  const theoretical=raw.map(v=>v-mu);
