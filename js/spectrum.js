@@ -1,11 +1,15 @@
 // js/spectrum.js
 const count=60;
+const marks=[31,63,125,250,500,1000,2000,4000,6300,10000,16000];
 export class Spectrum {
  constructor(player,canvas,toggle){
   this.player=player;
   this.canvas=canvas;
   this.toggle=toggle;
-  this.level=new Float32Array(count);this.cache=new WeakMap();this.dash=[4,3];
+  this.level=new Float32Array(count);this.cache=new WeakMap();
+  this.power=new Float64Array(count);
+  this.original=new Float32Array(marks.length);
+  this.simulated=new Float32Array(marks.length);
   this.samples=player.meters.map(m=>new Float32Array(m.frequencyBinCount));
   const df=player.ctx.sampleRate/player.meters[0].fftSize;
   this.edges=Array.from({length:count+1},(_,i)=>20*1000**(i/count));
@@ -17,6 +21,18 @@ export class Spectrum {
     if(weight>0)bins.push({k,weight});
    }
    return bins;
+  });
+  // Average linear band powers over a centered octave, including partial edge bands.
+  this.windows=marks.map(f=>{
+   const center=Math.log2(f),weights=[];
+   let sum=0;
+   for(let i=0;i<count;i++){
+    const span=Math.min(center+.5,Math.log2(this.edges[i+1]))-
+               Math.max(center-.5,Math.log2(this.edges[i]));
+    if(span>0){weights.push({i,span});sum+=span}
+   }
+   for(const w of weights)w.span/=sum;
+   return weights;
   });
   this.tick=time=>{this.frame=0;this.paint(time)};
   player.onTransport=()=>this.wake();
@@ -66,10 +82,14 @@ export class Spectrum {
     const k=(i+.5)*(a.length-1)/count,j=Math.floor(k);
     db[i]=a[j]+(a[j+1]-a[j])*(k-j)+p.match;
    }
-   entry={match:p.match,db};
+   const anchors=marks.map(f=>{
+    const k=Math.log10(f/20)*(a.length-1)/3,j=Math.floor(k);
+    return a[j]+(a[j+1]-a[j])*(k-j)+p.match;
+   });
+   entry={match:p.match,db,anchors};
    this.cache.set(p,entry);
   }
-  return entry.db;
+  return entry;
  }
  layers(grid,lines,X,h,d,order,selected,color){
   this.grid=grid;
@@ -78,14 +98,9 @@ export class Spectrum {
   this.bottom=h-24;
   this.height=h-32;
   this.d=d;
-  this.targets=[];
-  this.active=null;
-  order.forEach((p,i)=>{
-   if(!p)return;
-   const target={ink:color(i),db:this.offsets(p)};
-   this.targets.push(target);
-   if(p===selected)this.active=target;
-  });
+  this.mx=marks.map(X);
+  this.active=selected?this.offsets(selected):null;
+  this.ink=selected?color(order.indexOf(selected)):'#c1cbd4';
   this.paint(performance.now());
  }
  sample(){
@@ -100,27 +115,56 @@ export class Spectrum {
     power+=weight*(10**(left[k]/10)+10**(right[k]/10))*.5;
    }
    // One-sided Blackman power, referenced to a full-scale sine.
-   this.level[i]=10*Math.log10(power*4/.3046);
+   this.power[i]=power*4/.3046;
+   this.level[i]=10*Math.log10(this.power[i]);
   }
  }
  size(i,target){
   const db=this.level[i]+(target?target.db[i]:0);
   return this.height*this.fade*Math.min(1,Math.max(0,(db+64)/48));
  }
- contour(g,target){
-  g.strokeStyle=target?target.ink:'#eef4fa';
-  g.globalAlpha=(target ? .52 : .72)*this.fade;
-  if(!target)g.setLineDash(this.dash);
-  g.lineWidth=1.3;
+ contour(g,ys,ink,alpha){
+  g.globalAlpha=alpha*this.fade;
+  g.strokeStyle=g.fillStyle=ink;
+  g.lineWidth=1.9;
+  g.lineJoin='round';
   g.beginPath();
-  let prev=0;
-  for(let i=0;i<count;i++){
-   const value=this.size(i,target),x=(this.x[i]+this.x[i+1])/2;
-   if(!i||(!prev&&!value))g.moveTo(x,this.bottom-value);
-   else g.lineTo(x,this.bottom-value);
-   prev=value;
-  }
+  g.moveTo(this.mx[0],ys[0]);
+  for(let i=1;i<marks.length;i++)g.lineTo(this.mx[i],ys[i]);
   g.stroke();
+  g.beginPath();
+  for(let i=0;i<marks.length;i++){
+   g.moveTo(this.mx[i]+2.25,ys[i]);
+   g.arc(this.mx[i],ys[i],2.25,0,2*Math.PI);
+  }
+  g.fill();
+ }
+ compare(g){
+  const a=this.original,b=this.simulated,x=this.mx;
+  const scale=this.height*this.fade/48;
+  for(let j=0;j<marks.length;j++){
+   const weights=this.windows[j];
+   let power=0;
+   for(let k=0;k<weights.length;k++){
+    const w=weights[k];
+    power+=this.power[w.i]*w.span;
+   }
+   const db=10*Math.log10(power)+64;
+   a[j]=this.bottom-scale*Math.min(48,Math.max(0,db));
+   if(this.active)b[j]=this.bottom-scale*Math.min(48,Math.max(0,db+this.active.anchors[j]));
+  }
+  if(this.active){
+   g.fillStyle=this.ink;
+   g.globalAlpha=.115*this.fade;
+   g.beginPath();
+   g.moveTo(x[0],a[0]);
+   for(let i=1;i<x.length;i++)g.lineTo(x[i],a[i]);
+   for(let i=x.length-1;i>=0;i--)g.lineTo(x[i],b[i]);
+   g.closePath();
+   g.fill('evenodd');
+  }
+  this.contour(g,a,'#ffffff',.89);
+  if(this.active)this.contour(g,b,this.ink,.76);
  }
  paint(time){
   const g=this.canvas.getContext('2d'),live=this.running()&&!document.hidden;
@@ -137,14 +181,13 @@ export class Spectrum {
   if(this.fading){
    g.save();
    g.scale(this.d,this.d);
-   g.fillStyle=this.active?this.active.ink:'#c1cbd4';
+   g.fillStyle=this.ink;
    g.globalAlpha=(this.active ? .25 : .19)*this.fade;
    for(let i=0;i<count;i++){
     const width=this.x[i+1]-this.x[i];
     g.fillRect(this.x[i]+width*.09,this.bottom,width*.82,-this.size(i,this.active));
    }
-   if(this.active)this.contour(g,null);
-   else for(let i=0;i<this.targets.length;i++)this.contour(g,this.targets[i]);
+   this.compare(g);
    g.restore();
   }
   g.drawImage(this.lines,0,0);
