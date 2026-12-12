@@ -3,7 +3,7 @@ import {wearing,records,products,fit,classify,F,design,mid,bounds,node,response,
 import {data} from './data.js';
 const view=document.querySelector('pre'),btn=document.querySelector('button');
 function assert(ok,msg){if(!ok)throw Error(msg)}
-const all=Array.from(records.values()),x=all.filter(m=>['x3','m4'].includes(m.headphoneId)).concat([wearing('e700'),wearing('h1i')]),dest=all.filter(m=>m.headphoneId!=='x3'||m.mode==='丹拿特调');
+const all=Array.from(records.values()),x=all.filter(m=>['x3','m4','alba','amiron'].includes(m.headphoneId)).concat([wearing('e700'),wearing('h1i')]),dest=all.filter(m=>m.headphoneId!=='x3'||m.mode==='丹拿特调');
 export async function run(rates,wear=x){
  const result=[];
  for(const f of [4000,6000,10000,16000]){
@@ -38,7 +38,7 @@ export async function run(rates,wear=x){
     result.push([rate,a.measurementId,b.measurementId,p.metrics[1].fit,p.metrics[0].fit,p.metrics[0].total,p.mid,p.peak,p.cut,p.metrics[6].fit]);
     if(result.length%4===0)await new Promise(r=>setTimeout(r,0));
    }
-   if(view)view.textContent+=rate+' Hz · '+(a.headphoneId==='m4'?'Momentum 4 / '+a.source:a.mode||a.headphoneId)+' · '+dest.length+' 组 · 核心拟合最大 '+max.toFixed(3)+' dB\n';
+   if(view)view.textContent+=rate+' Hz · '+(['m4','alba','amiron'].includes(a.headphoneId)?products.get(a.headphoneId).displayName+' / '+a.source:a.mode||a.headphoneId)+' · '+dest.length+' 组 · 核心拟合最大 '+max.toFixed(3)+' dB\n';
   }
  }
  return result;
