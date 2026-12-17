@@ -1,0 +1,85 @@
+{
+  "version": "2.3.0",
+  "categories": [
+    {
+      "id": "A",
+      "nameZh": "纯音乐与器乐",
+      "nameEn": "Instrumental",
+      "shortZh": "器乐",
+      "description": "交响乐、钢琴、弦乐、打击乐、民乐、吉他、爵士、弗拉门戈与管风琴，检验乐器真实音色、瞬态与声场结像。",
+      "order": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09"
+      ]
+    },
+    {
+      "id": "B",
+      "nameZh": "人声专项",
+      "nameEn": "Vocal Reference",
+      "shortZh": "人声",
+      "description": "覆盖男高/中/低音、女高/中/低音与纯人声阿卡贝拉，精准考察中频厚度、齿音控制与人声分离度。",
+      "order": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07"
+      ]
+    },
+    {
+      "id": "C",
+      "nameZh": "现代流行与律动",
+      "nameEn": "Pop & Groove",
+      "shortZh": "流行",
+      "description": "现代抒情流行、Synth Pop、原声民谣、R&B/Neo-Soul 与 Funk Slap Bass，贴近日常听音基准。",
+      "order": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ]
+    },
+    {
+      "id": "D",
+      "nameZh": "大动态与极端频段",
+      "nameEn": "Stress & Dynamics",
+      "shortZh": "极限",
+      "description": "EDM 极低频、蓝调、金属高密度分离、Trap 808、ACG 高频女声与混合史诗配乐，压力测试耳机素质边界。",
+      "order": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06"
+      ]
+    },
+    {
+      "id": "T",
+      "nameZh": "专业测试信号",
+      "nameEn": "Test Signals",
+      "shortZh": "信号",
+      "description": "浏览器本地实时合成 8 种标准声学诊断信号（默认关闭音乐 RMS 逐目标抵消，便于纯频响听辨）。",
+      "order": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ]
+    }
+  ]
+}

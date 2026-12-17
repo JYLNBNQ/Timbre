@@ -1,8 +1,8 @@
 <!doctype html>
 <!-- index.html -->
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>听色 · Timbre 2.2.9</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>听色 · Timbre 2.3.0</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head>
 <body><main>
-<header><b><i>◖◗</i> 听色 <span>TIMBRE / 2.2.9</span></b><small id="rate">本地处理</small></header>
+<header><b><i>◖◗</i> 听色 <span>TIMBRE / 2.3.0</span></b><small id="rate">本地处理</small></header>
 <section>
 <div class="row"><label for="wear">我戴的耳机</label><button id="choose">＋ 选择目标</button></div>
 <div class="row"><select id="wear"></select><select id="mode" aria-label="X3 调音模式"></select></div>
@@ -19,13 +19,34 @@
 </div></div>
 <div id="list"></div>
 <div class="row"><button id="blind">随机盲听</button><button id="match">✓ 电平匹配</button></div>
+<small id="peakAlert" class="warn" role="alert" hidden>已触发峰值保护（可能影响电平对比）</small>
+<small id="diagnostic" hidden>诊断信号已自动停用音乐 RMS 抵消，保留安全前级</small>
 <small id="status" role="status"></small>
 </section>
-<section><div class="row"><strong id="track"></strong><small id="time"></small></div>
+<section id="library" aria-label="试音曲库">
+<div class="row libHead"><strong>试音曲库</strong><small id="count"></small></div>
+<div id="categories" role="group" aria-label="曲目分类"></div>
+<select id="demo" aria-label="曲目"></select>
+<div class="row now"><strong id="track"></strong><small id="time"></small></div>
+<small id="description"></small>
 <input type="range" id="seek" min="0" max="12" step=".01" value="0" aria-label="进度">
-<div class="row"><button class="go" id="play">▶ 播放</button><select id="demo" aria-label="内置音源"><option>粉噪</option><option>对数扫频</option><option>合成和弦</option></select></div>
-<div class="upload"><button id="browse">选择本地音乐</button><span id="filename" aria-live="polite">使用内置音源</span></div><input hidden id="file" type="file" accept="audio/*,.flac,.wav,.m4a,.mp3,.ogg">
-<small id="audioInfo"></small></section>
+<div class="row transport">
+<button class="go" id="play" disabled>▶ 播放</button>
+<div id="versions" role="group" aria-label="播放版本">
+<button id="preview">精华版</button><button id="full">完整版</button>
+</div>
+</div>
+<div id="cues" role="group" aria-label="片段循环"></div>
+<small id="phase"></small>
+<small id="timing"></small><small id="audioInfo" role="status"></small>
+<div id="recommendations" hidden>
+<strong>✨ 本组最易听出差别推荐（Top 3）</strong>
+<div id="picks"></div>
+</div>
+<div class="upload"><button id="browse">选择本地音乐</button><span id="filename">WAV · FLAC · M4A · MP3 · OGG</span></div>
+<input hidden id="file" type="file" accept="audio/*,.flac,.wav,.m4a,.mp3,.ogg">
+<small id="catalogError" class="warn"></small>
+</section>
 <details id="technical" hidden><summary>分频段误差与算法说明</summary><p id="parameters"></p><div id="metrics"></div>
 <p>对数等距 2049 点，RMSE = √[Σ(实际值 − 参考值)² / N]。总误差对比理论与实际，拟合误差对比工程与实际，约束偏差对比理论与工程。峰差为实际相对理论的最大绝对偏差。单位 dB。</p>
 <p>曲线取自真实 Biquad 节点的稳态合成响应，包含中频校正，不含公共前级、音乐匹配及应急保护。500 Hz–2 kHz 对齐，6 kHz 以上仅拟合宽带趋势。灰蓝阴影标记高频区。</p>

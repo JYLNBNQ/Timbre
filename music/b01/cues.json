@@ -1,0 +1,31 @@
+{
+  "trackId": "B01",
+  "previewOffsetSec": 77,
+  "cues": [
+    {
+      "id": "intro",
+      "label": "前奏细节",
+      "startSec": 0,
+      "endSec": 24,
+      "inPreview": false
+    },
+    {
+      "id": "core_a",
+      "label": "核心对比 A",
+      "startSec": 81,
+      "endSec": 101,
+      "inPreview": true,
+      "previewStartSec": 4,
+      "previewEndSec": 24
+    },
+    {
+      "id": "core_b",
+      "label": "高潮对比 B",
+      "startSec": 103,
+      "endSec": 125,
+      "inPreview": true,
+      "previewStartSec": 26,
+      "previewEndSec": 48
+    }
+  ]
+}

@@ -61,3 +61,62 @@ dialog::backdrop{background:#000a}#choices{overflow:auto;flex:1;margin-bottom:12
 #scaleRow{flex-wrap:nowrap;gap:3px;container-type:inline-size}
 #scaleRow label{display:inline-flex;align-items:center;gap:3px;min-height:32px;font-size:clamp(10px,3.65cqi,12px);line-height:1.3}
 #scaleRow input{margin:0;width:1.2em;height:1.2em;font:inherit;flex:none}
+
+/* Library and transport */
+:root{--surface:#101925;--accent-bg:#193638}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#library{background:linear-gradient(155deg,#172735,#141e2b 48%);min-width:0}
+.libHead strong{font-size:17px}
+#categories,#versions,#picks{display:grid;gap:5px}
+#categories{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.45fr)}
+#categories button,#versions button,#cues button,#picks button{padding:8px 5px;font-size:13px;line-height:1.4}
+#categories button,#versions button{white-space:nowrap}
+#categories button span{margin-left:5px;font-size:11px;color:var(--muted)}
+#library button[aria-pressed=true]{background:var(--accent-bg);border-color:#609c92;color:var(--a)}
+#demo{display:block;width:100%;margin:10px 0 16px;color:#e7f5ff;background:var(--surface);text-overflow:ellipsis}
+.now{margin-bottom:2px;align-items:baseline}
+#track{font-size:17px;line-height:1.4}
+#time,#timing{font-variant-numeric:tabular-nums;font-size:12px}
+#description,#phase,#diagnostic,#audioInfo,#status,#peakAlert{margin:5px 0;font-size:12px}
+#phase,#diagnostic{color:var(--a)}
+#phase:empty,#description:empty,#cues:empty{display:none}
+#seek{height:24px;display:block;margin:5px 0 9px;cursor:pointer}
+#versions{flex:1.4;grid-template-columns:1fr 1fr}
+#versions button{min-height:43px}
+#cues{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+#cues button{flex:1 1 auto;padding:7px 9px}
+#cues button small{display:block;font-size:10px}
+#recommendations,.upload{padding-top:12px;border-top:1px solid var(--edge);margin-top:13px}
+#recommendations strong{font-size:13px;font-weight:500;color:#c8dae7}
+#picks{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+#picks button{text-align:left;background:var(--surface);padding:8px 10px}
+#picks span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#picks small{font-size:11px;color:var(--a);margin-top:3px}
+#library .upload{margin-bottom:0}
+#filename{font-size:12px}
+#peakAlert{border:1px solid #755537;border-radius:8px;padding:8px 10px;background:#382b24}
+#rate{text-align:right}
+@media(max-width:480px){
+ #categories,#versions,#picks{gap:4px}
+ #categories button,#versions button,#picks button{font-size:12px;padding:9px 2px}
+ #categories button span{font-size:10px;margin-left:2px}
+ #cues{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:4px}
+ #cues button{font-size:12px;padding:7px 2px}
+ #picks button{padding:7px 6px}
+ #track{font-size:15px}
+ #filename,#timing{font-size:11px}
+ #time{font-size:11px}
+ #demo{font-size:14px}
+ #tabs button{padding:8px 5px}
+ #bands span{font-size:10px}
+ header span{letter-spacing:1px}
+ header b{font-size:18px}
+ #rate{font-size:11px}
+}
+@media(max-width:360px){
+ #categories button span{display:block}
+ #categories button{padding:5px 1px}
+ #versions{flex:1.7}
+ #cues{grid-template-columns:repeat(2,1fr)}
+ #list button span{flex-wrap:wrap}
+}

@@ -1,7 +1,9 @@
 // js/app.js
 import {data} from './data.js';
 import {wearing,records,products,V,fit,classify} from './dsp.js';
-import {Player,demo} from './audio.js';
+import {Player} from './audio.js';
+import {loadLibrary,categories,recommend,warmMatches} from './library.js';
+import {signals,edges,phaseLabel} from './signals.js';
 const $=id=>document.getElementById(id), put=(id,text)=>$(id).textContent=text;
 const ctx=new AudioContext(),player=new Player(ctx,s=>put('audioInfo',s));
 import {Spectrum} from './spectrum.js';
@@ -11,9 +13,12 @@ const fmt=x=>x.toFixed(2),key=i=>String.fromCharCode(65+i),color=i=>['#91f3d5','
 const title=m=>products.get(m.headphoneId).displayName+(['falcon','mp','kadenz','x3'].includes(m.headphoneId)?' · '+m.mode:'');
 const choices=all.filter(m=>m.headphoneId!=='x3'||m.mode==='丹拿特调').sort((a,b)=>title(a).localeCompare(title(b),'en',{sensitivity:'base',numeric:true})||a.source.localeCompare(b.source));
 const defaultIds=['alba','mp','m4','amiron'].map((id,i)=>all.find(m=>m.headphoneId===id&&(i!==1||m.mode==='金管')).measurementId);
-let ids=defaultIds,draft=[],profiles=[],order=[],active=-1,hidden=false,match=true,job=0,pending=0,prior=new Map();
+let ids=defaultIds,draft=[],profiles=[],order=[],active=-1,hidden=false,match=true,prior=new Map();
 const worn=()=>wearing($('wear').value,$('mode').value);
-let revealed=false;
+let revealed=false,blindPeak=false,tracks=[],category='',signalMatch=false;
+const byId=id=>tracks.find(t=>t.id===id);
+const diagnostic=()=>player.mode==='signal';
+const wantsMatch=t=>t.category==='T'?signalMatch:match;
 const selected=()=>order[active],pro=()=>$('pro').checked;
 function button(id,text,fn,on=false,ink=''){
  const x=document.createElement('button');x.textContent=text;x.onclick=fn;
@@ -90,9 +95,9 @@ function debug(p){
  const s=document.createElement('p');s.textContent='合成峰值 '+fmt(p.peak)+' / '+fmt(p.cut)+' dB · 中频残差 '+p.mid.toFixed(4)+' dB · 对齐偏置 '+fmt(p.offset)+' dB · 匹配 '+fmt(p.match)+' dB';
  $('filters').prepend(s);
  const m=records.get(p.id);
- put('parameters',p.info.label.replace(/[①②③④]/g,'').trim()+' · '+(match?'前 15 秒内选取高能量 5 秒 RMS 匹配，最大 ±5 dB':'仅中频对齐')+' · 公共前级 '+fmt(player.db)+' dB · '+m.rig+'。'+m.limitations);
+ put('parameters',p.info.label.replace(/[①②③④]/g,'').trim()+' · '+(player.effectiveMatch?player.track.vector?'2049 点 Parseval RMS 匹配，最大 ±5 dB':'前 15 秒内选取高能量 5 秒 RMS 匹配，最大 ±5 dB':'仅中频对齐')+' · 公共前级 '+fmt(player.db)+' dB · '+m.rig+'。'+m.limitations);
 }
-const edges=[20,60,200,500,2000,6000,10000,20000];
+
 const bands=$('bands');
 bands.style.gridTemplateColumns=edges.slice(1).map((f,i)=>Math.log(f/edges[i])+'fr').join(' ');
 for(const labels of [
@@ -163,7 +168,7 @@ function chart(){
  g.save();g.beginPath();g.rect(X(20),8,X(20000)-X(20),h-32);g.clip();
  if(eqVisible)series.forEach(([a,col,dash,label],i)=>{
   g.strokeStyle=col;g.setLineDash(dash);g.lineWidth=pro()&&p?i===2?2.3:1.5:i===active?2.5:1.4;
-  g.globalAlpha=pro()&&p||i===active?.98:.58;g.beginPath();V.forEach((f,j)=>g.lineTo(X(f),Y(a[j])));g.stroke();
+  g.globalAlpha=pro()&&p||i===active ? .98 : .58;g.beginPath();V.forEach((f,j)=>g.lineTo(X(f),Y(a[j])));g.stroke();
   const el=document.createElement('span');el.style.color=col;el.textContent=(dash.length?'┄ ':'━ ')+label;$('legend').append(el);
  });
  g.restore();spectrum.layers(grid,lines,X,h,d,order,p,color);put('probe',$('zoom').checked?'超出范围的曲线已裁切，触摸查看原值':'横轴 Hz · 纵轴 dB · 触摸读数');
@@ -174,8 +179,8 @@ function chart(){
  };
 }
 function choose(i){
- if(i>=order.length||(i<0&&(hidden||revealed)))return;
- active=i;const p=selected();player.select(profiles.indexOf(p));$('tabs').replaceChildren();$('list').replaceChildren();
+ if(i< -1||i>=order.length||(i<0&&(hidden||revealed)))return;
+ active=i;const p=selected();if(player.index!==profiles.indexOf(p))player.select(profiles.indexOf(p));$('tabs').replaceChildren();$('list').replaceChildren();
  $('panel').hidden=hidden||!order.length;$('pro').parentElement.hidden=$('panel').hidden;
  $('list').hidden=hidden;
  if(!hidden&&!revealed)button('tabs','原音',()=>choose(-1),i===-1,'#fff');
@@ -190,67 +195,237 @@ function choose(i){
  put('current',hidden?'盲听 '+key(i):p?title(records.get(p.id)):'原音');
  put('confidence',hidden?'':p?records.get(p.id).source:'');
  $('blind').disabled=!profiles.length;put('blind',hidden?'揭晓型号':'随机盲听');$('choose').disabled=hidden;
- $('match').disabled=!profiles.length||hidden;put('match',match?'✓ 电平匹配':'电平未匹配');
+ $('match').disabled=!profiles.length||hidden;put('match',diagnostic()?(signalMatch?'✓ 信号 RMS 抵消':'信号 RMS 已停用'):match?'✓ 电平匹配':'电平未匹配');
+ $('peakAlert').hidden=!(hidden&&blindPeak);
+ $('diagnostic').hidden=!diagnostic()||signalMatch;
+ $('wear').disabled=$('mode').disabled=hidden;
  debug(p);chart();
 }
 $('eqVisible').onchange=chart;$('spectrum').onchange=chart;$('zoom').onchange=chart;$('pro').onchange=chartAndDebug;
 function chartAndDebug(){debug(selected());chart()}
 window.addEventListener('resize',chart);
-$('blind').onclick=()=>{
- if(hidden){hidden=false;revealed=true;choose(active);return}
- order=profiles.concat(null);
- for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- hidden=true;revealed=false;choose(0)
-};
-function playLabel(){put('play',player.src?'Ⅱ 暂停':'▶ 播放')}
-function fail(e){put('status',e.message||String(e));playLabel()}
-async function refresh(){
- const began=performance.now(),ticket=++job,a=worn(),resume=Boolean(player.src);
- player.reset();profiles=[];order=[];hidden=false;revealed=false;persist();choose(-1);
- $('mode').hidden=$('mode').length<2;
- put('hint',a.estimated?'使用平均基准估算':['m4','amiron'].includes(a.headphoneId)?'请关闭自定义 EQ 和个性化音效':a.headphoneId==='alba'?'有线直推 · 请关闭系统 EQ 和音效':'请同步耳机原厂 EQ，关闭个性化音效');
- $('play').disabled=true;$('choose').disabled=true;playLabel();put('status',a?'正在拟合并检查音频峰值…':'正在准备原音');
- try{
-  const next=[];
-  if(a)for(const id of ids){
-   await new Promise(r=>setTimeout(r,0));if(job!==ticket)return;
-   const k=a.measurementId+'|'+id;
-   if(!prior.has(k))prior.set(k,fit(ctx,a,records.get(id)));
-   next.push(prior.get(k));
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const modeFor=t=>t.category==='T'?'signal':t.file?'local':player.mode==='full'?'full':'preview';
+function updateClock(){
+ if(!player.ready)return;
+ const t=player.tell(),duration=player.duration;
+ $('seek').max=duration;$('seek').value=t;
+ put('time',clock(t)+' / '+clock(duration));
+ put('phase',hidden?'':phaseLabel(player.track.id,t));
+}
+setInterval(updateClock,120);
+function showCategory(id){
+ category=id;
+ $('categories').replaceChildren();
+ const demo=$('demo');demo.replaceChildren();
+ for(const [k,label] of Object.entries(categories)){
+  const n=tracks.filter(t=>t.category===k).length;
+  const b=button('categories',label,()=>showCategory(k),k===id);
+  const count=document.createElement('span');count.textContent=n;b.append(count);
+  b.disabled=!n;
+ }
+ const list=tracks.filter(t=>t.category===id);
+ if(player.track?.category!==id){
+  const placeholder=new Option(id==='T'?'选择测试信号':'选择'+categories[id]+'曲目','');
+  placeholder.disabled=true;demo.add(placeholder);
+ }
+ for(const t of list){
+  const title=[t.id,t.titleZh,t.titleEn].filter(Boolean).join(' · ');
+  demo.add(new Option(title,t.id));
+ }
+ demo.value=player.track?.category===id?player.track.id:'';
+}
+function picks(){
+ const wrap=$('recommendations');
+ wrap.hidden=true;$('picks').replaceChildren();
+ if(hidden)return;
+ const top=recommend(tracks,profiles);
+ for(const {track,reason} of top){
+  const b=button('picks','',()=>switchTrack(track),track===player.track);
+  const title=document.createElement('span'),sub=document.createElement('small');
+  title.textContent=track.titleZh;sub.textContent=track.id+' · '+reason;
+  b.title=track.titleZh;b.append(title,sub);
+ }
+ wrap.hidden=!top.length;
+}
+function render(){
+ const t=player.track;
+ put('play',player.isPlaying()?'Ⅱ 暂停':'▶ 播放');
+ $('play').disabled=$('seek').disabled=!player.ready;
+ if(!t)return;
+ $('versions').hidden=!t.vector;
+ for(const mode of ['preview','full'])$(mode).setAttribute('aria-pressed',String(mode===player.mode));
+ put('track',t.file?'本地音乐':t.id+' · '+t.titleZh);
+ put('filename',t.file?t.file.name:'WAV · FLAC · M4A · MP3 · OGG');
+ put('description',hidden?'':t.highlight||t.genre||'');
+ put('timing',player.timing);
+ $('cues').replaceChildren();
+ if(t.vector){
+  button('cues','整曲',()=>cueTo(null),!player.cue);
+  for(const c of t.cues){
+   const b=button('cues',c.label,()=>cueTo(c===player.cue?null:c),c===player.cue);
+   if(player.mode==='preview'&&!c.inPreview){
+    const tag=document.createElement('small');tag.textContent='完整版';b.append(tag);
+   }
   }
-  if(!await player.prepare(next,match)||job!==ticket)return;
-  profiles=next;order=profiles.slice();choose(order.length?0:-1);
+ }
+ showCategory(category||t.category||'T');picks();updateClock();
+}
+function lock(on){
+ player.busy=on;
+ for(const id of ['wear','mode','choose','blind','match','play','demo','browse','preview','full','seek']){
+  $(id).disabled=on;
+ }
+ for(const b of document.querySelectorAll('#tabs button,#list button,#categories button,#picks button,#cues button'))b.disabled=on;
+ if(on&&player.playing)$('play').disabled=false;
+ if(!on){
+  $('wear').disabled=$('mode').disabled=$('choose').disabled=hidden;
+  $('match').disabled=hidden||!profiles.length;
+  $('blind').disabled=!profiles.length;
+  $('play').disabled=$('seek').disabled=!player.ready;
+ }
+}
+async function run(task,message='',gesture=true){
+ if(player.busy)return;
+ lock(true);put('status',message);
+ try{
+  // Start the context in the event handler, before any network or decode await.
+  if(gesture&&ctx.state!=='running'){
+   const resumed=ctx.resume();
+   const results=await Promise.allSettled([resumed,(async()=>task())()]);
+   for(const r of results)if(r.status==='rejected')throw r.reason;
+  }else await task();
   put('status','');
-  put('audioInfo',player.fallback?'已启用兼容保护':'');
-  document.body.dataset.prepareMs=(performance.now()-began).toFixed(1);
-  if(resume)player.play();
- }catch(e){if(ticket===job){player.reset();profiles=[];order=[];choose(-1);fail(e)}}
- finally{if(ticket===job){$('play').disabled=!player.ready;$('choose').disabled=false;playLabel()}}
+ }catch(e){
+  put('status',e?.message||'音频加载失败，请重试或选择其他音源');
+ }finally{
+  lock(false);render();
+ }
+}
+function remember(){
+ if(player.track?.file)return;
+ try{localStorage.setItem('timbre-library-230',JSON.stringify([player.track.id,player.mode]))}catch{}
+}
+async function change(t,mode,cue=null,jump=false){
+ const previousSignal=signalMatch;
+ if(t!==player.track)signalMatch=false;
+ try{
+  await player.load(t,mode,profiles,wantsMatch(t),profiles.indexOf(selected()),cue,jump);
+ }catch(e){signalMatch=previousSignal;throw e}
+ category=t.category||category||'T';
+ choose(active);remember();
+}
+function switchTrack(t){
+ if(!t)return;
+ return run(()=>change(t,modeFor(t)),'正在准备音源');
+}
+function version(mode){
+ if(mode===player.mode||!player.track?.vector)return;
+ const cue=mode==='preview'&&!player.cue?.inPreview?null:player.cue;
+ return run(()=>change(player.track,mode,cue),'正在切换版本');
+}
+function cueTo(cue){
+ return run(async()=>{
+  if(cue&&player.mode==='preview'&&!cue.inPreview)await change(player.track,'full',cue,true);
+  else await player.setCue(cue);
+ });
+}
+async function fitTargets(){
+ const a=worn(),next=[],fresh=[];
+ put('hint',a?.estimated?'使用平均基准估算':['m4','amiron'].includes(a?.headphoneId)?'请关闭自定义 EQ 和个性化音效':a?.headphoneId==='alba'?'有线直推 · 请关闭系统 EQ 和音效':'请同步耳机原厂 EQ，关闭个性化音效');
+ if(a)for(const id of ids){
+  const k=a.measurementId+'|'+id;
+  if(!prior.has(k)){
+   await new Promise(r=>setTimeout(r,0));
+   const p=fit(ctx,a,records.get(id));
+   prior.set(k,p);fresh.push(p);
+  }
+  next.push(prior.get(k));
+ }
+ warmMatches(fresh,tracks);
+ return next;
+}
+function refresh(){
+ return run(async()=>{
+  const start=performance.now(),previous=selected(),next=await fitTargets();
+  let index=next.findIndex(p=>p.id===previous?.id);
+  if(index<0&&next.length&&(previous||!profiles.length))index=0;
+  await player.load(player.track,player.mode,next,wantsMatch(player.track),index,player.cue);
+  profiles=next;order=next.slice();revealed=false;choose(index);persist();
+  document.body.dataset.prepareMs=(performance.now()-start).toFixed(1);
+ },'正在拟合并检查音频峰值');
 }
 $('wear').onchange=()=>{redrawModes();refresh()};
 $('mode').onchange=()=>{modes[$('wear').value]=$('mode').value;refresh()};
-$('match').onclick=()=>{match=!match;refresh()};
-$('play').onclick=async()=>{try{await ctx.resume();if(player.src)player.stop();else player.play();playLabel()}catch(e){fail(e)}};
-$('seek').oninput=()=>{const playing=Boolean(player.src);player.stop();player.pos=Number($('seek').value);if(playing)player.play()};
-const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-setInterval(()=>{if(!player.buf)return;const t=player.tell();$('seek').value=t;put('time',clock(t)+' / '+clock(player.buf.duration))},180);
-function use(buf,name){
- player.stop();player.pos=0;player.buf=buf;
- for(const p of prior.values())p.sound=null;
- put('filename',$('demo').selectedIndex<0?name:'使用内置音源');
- put('track',$('demo').selectedIndex<0?'本地音乐':name);$('seek').max=buf.duration;return refresh();
-}
-$('demo').onchange=()=>{pending++;if($('demo').selectedIndex>=0)use(demo(ctx,$('demo').selectedIndex),'内置 · '+$('demo').value)};
+$('match').onclick=()=>run(async()=>{
+ const value=!wantsMatch(player.track);
+ await player.load(player.track,player.mode,profiles,value,profiles.indexOf(selected()),player.cue);
+ if(diagnostic())signalMatch=value;else match=value;
+ choose(active);persist();
+},'正在更新电平匹配');
+$('play').onclick=()=>{
+ if(player.busy){
+  player.stop();$('play').disabled=true;put('play','▶ 播放');return;
+ }
+ return run(()=>player.playing?player.stop():player.play());
+};
+$('seek').oninput=()=>{
+ if(!player.ready||player.busy)return;
+ try{player.seek(Number($('seek').value));updateClock()}catch(e){put('status',e.message)}
+};
+$('preview').onclick=()=>version('preview');
+$('full').onclick=()=>version('full');
+$('demo').onchange=()=>switchTrack(byId($('demo').value));
 $('browse').onclick=()=>$('file').click();
-$('file').onchange=async()=>{
- const file=$('file').files[0];if(!file)return;
- $('file').value='';const started=performance.now(),id=++pending;put('audioInfo','正在本地解码…');
- try{const buf=await ctx.decodeAudioData(await file.arrayBuffer());if(id===pending){$('demo').selectedIndex=-1;await use(buf,file.name);if(id===pending)document.body.dataset.fileMs=(performance.now()-started).toFixed(1)}}
- catch{if(id===pending)put('audioInfo','无法解码。请使用浏览器支持的无加密音频。')}
+$('file').onchange=()=>{
+ const file=$('file').files[0];$('file').value='';if(!file)return;
+ run(async()=>{
+  const start=performance.now();
+  await change({id:'local',file,stems:null,cues:[]},'local');
+  document.body.dataset.fileMs=(performance.now()-start).toFixed(1);
+ },'正在本地解码');
+};
+player.onFailure=()=>run(()=>player.recover(),'正在恢复流式音频',false);
+player.onPeak=()=>{if(hidden){blindPeak=true;$('peakAlert').hidden=false}};
+$('blind').onclick=()=>{
+ if(hidden){hidden=false;revealed=true;choose(active);render();return}
+ order=profiles.concat(null);
+ for(let i=order.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];
+ }
+ blindPeak=false;hidden=true;revealed=false;choose(0);render();
 };
 document.onkeydown=e=>{
- if($('picker').open||['SELECT','INPUT'].includes(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='0'&&!hidden)choose(revealed?order.indexOf(null):-1);else if(/^[A-Za-z]$/.test(e.key))choose(e.key.toUpperCase().charCodeAt(0)-65)
+ if(player.busy||$('picker').open||['SELECT','INPUT'].includes(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='0'&&!hidden)choose(revealed?order.indexOf(null):-1);
+ else if(/^[A-Za-z]$/.test(e.key))choose(e.key.toUpperCase().charCodeAt(0)-65);
 };
-$('demo').onchange();
-
+window.__timbreVerifyParseval=async(id=player.track?.id,mode='preview')=>{
+ try{
+  if(hidden||player.busy)throw Error('请在非盲听且加载完成后校验');
+  const result=await player.verify(byId(id),mode);
+  if(hidden)throw Error('盲听期间隐藏校验结果');
+  return result;
+ }catch(e){return {pass:false,error:e.message}}
+};
+run(async()=>{
+ const start=performance.now();
+ try{tracks=await loadLibrary()}
+ catch(e){
+  tracks=signals.slice();
+  put('catalogError','音乐库未就绪 · '+e.message+'。可使用测试信号和本地音乐。');
+ }
+ const music=tracks.filter(t=>t.vector);
+ put('count',music.length+' 首音乐 · '+(tracks.length-music.length)+' 种信号');
+ let saved=[];
+ try{saved=JSON.parse(localStorage.getItem('timbre-library-230'))||[]}catch{}
+ const t=byId(saved[0])||byId('C05')||byId('C01')||tracks[0];
+ const mode=t.vector&&saved[0]===t.id&&saved[1]==='full'?'full':modeFor(t);
+ profiles=await fitTargets();order=profiles.slice();active=profiles.length?0:-1;
+ try{await change(t,mode)}
+ catch(e){
+  put('catalogError','音源加载失败 · '+e.message+'。可重新选择曲目。');
+  await change(byId('T01'),'signal');
+ }
+ document.body.dataset.prepareMs=(performance.now()-start).toFixed(1);
+},'正在加载曲库并拟合目标耳机',false);

@@ -1,0 +1,2468 @@
+{
+  "version": "2.3.0",
+  "generatedAt": "2026-12-17T08:19:26.238Z",
+  "trackCount": 27,
+  "signalCount": 8,
+  "codec": {
+    "format": "m4a",
+    "codec": "AAC-LC",
+    "bitrateKbps": 256,
+    "sampleRateHz": 48000,
+    "channels": 2
+  },
+  "parsevalGrid": {
+    "length": 2049,
+    "fMinHz": 20,
+    "fMaxHz": 20000,
+    "spacing": "log"
+  },
+  "categories": [
+    {
+      "id": "A",
+      "nameZh": "纯音乐与器乐",
+      "nameEn": "Instrumental",
+      "shortZh": "器乐",
+      "description": "交响乐、钢琴、弦乐、打击乐、民乐、吉他、爵士、弗拉门戈与管风琴，检验乐器真实音色、瞬态与声场结像。",
+      "order": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09"
+      ]
+    },
+    {
+      "id": "B",
+      "nameZh": "人声专项",
+      "nameEn": "Vocal Reference",
+      "shortZh": "人声",
+      "description": "覆盖男高/中/低音、女高/中/低音与纯人声阿卡贝拉，精准考察中频厚度、齿音控制与人声分离度。",
+      "order": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07"
+      ]
+    },
+    {
+      "id": "C",
+      "nameZh": "现代流行与律动",
+      "nameEn": "Pop & Groove",
+      "shortZh": "流行",
+      "description": "现代抒情流行、Synth Pop、原声民谣、R&B/Neo-Soul 与 Funk Slap Bass，贴近日常听音基准。",
+      "order": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ]
+    },
+    {
+      "id": "D",
+      "nameZh": "大动态与极端频段",
+      "nameEn": "Stress & Dynamics",
+      "shortZh": "极限",
+      "description": "EDM 极低频、蓝调、金属高密度分离、Trap 808、ACG 高频女声与混合史诗配乐，压力测试耳机素质边界。",
+      "order": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06"
+      ]
+    },
+    {
+      "id": "T",
+      "nameZh": "专业测试信号",
+      "nameEn": "Test Signals",
+      "shortZh": "信号",
+      "description": "浏览器本地实时合成 8 种标准声学诊断信号（默认关闭音乐 RMS 逐目标抵消，便于纯频响听辨）。",
+      "order": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "A01",
+      "slug": "a01",
+      "category": "A",
+      "titleZh": "星海序曲",
+      "titleEn": "Celestial Overture",
+      "genre": "大编制交响乐 Full Orchestra",
+      "language": "instrumental",
+      "dynamicTier": "A",
+      "focusBands": [
+        "20-60",
+        "200-500",
+        "500-2k",
+        "2k-4k",
+        "8k-20k"
+      ],
+      "highlight": "大编制纯声学交响：弦乐弱奏细节、铜管齐奏与定音鼓大动态高潮",
+      "durationSec": 171.97,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 72,
+      "files": {
+        "preview": "music/a01/preview.m4a",
+        "full": "music/a01/full.m4a",
+        "previewBytes": 1775944,
+        "fullBytes": 5550813,
+        "analysis": "music/a01/analysis_2049.json",
+        "cues": "music/a01/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -14.7,
+        "previewPeakDbfs": -2.53,
+        "previewPlrDb": 12.18,
+        "fullPlrDb": 13.95,
+        "fullLra": 8.99
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 18680,
+        "bandDb": {
+          "20-60": -25.17,
+          "60-200": -19.68,
+          "200-500": -19.5,
+          "500-2k": -18.8,
+          "2k-4k": -27.95,
+          "4k-8k": -35.52,
+          "8k-20k": -44.29
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 76,
+          "endSec": 96,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 98,
+          "endSec": 120,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "A02",
+      "slug": "a02",
+      "category": "A",
+      "titleZh": "雨后琴房",
+      "titleEn": "After the Rain",
+      "genre": "三角钢琴独奏 Solo Grand Piano",
+      "language": "instrumental",
+      "dynamicTier": "A",
+      "focusBands": [
+        "60-200",
+        "500-2k",
+        "2k-4k",
+        "8k-20k"
+      ],
+      "highlight": "开盖三角钢琴独奏：纯协和调内旋律、泛音空气感与延音踏板衰减",
+      "durationSec": 165.56,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 62,
+      "files": {
+        "preview": "music/a02/preview.m4a",
+        "full": "music/a02/full.m4a",
+        "previewBytes": 1777282,
+        "fullBytes": 5293348,
+        "analysis": "music/a02/analysis_2049.json",
+        "cues": "music/a02/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -14.77,
+        "previewPeakDbfs": -2.65,
+        "previewPlrDb": 12.12,
+        "fullPlrDb": 13.94,
+        "fullLra": 8.76
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 10239,
+        "bandDb": {
+          "20-60": -39.69,
+          "60-200": -19.15,
+          "200-500": -19.06,
+          "500-2k": -18.38,
+          "2k-4k": -34.35,
+          "4k-8k": -49.43,
+          "8k-20k": -66.56
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 66,
+          "endSec": 86,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 88,
+          "endSec": 110,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": false,
+        "tracks": null,
+        "note": "solo_grand_piano"
+      }
+    },
+    {
+      "id": "A03",
+      "slug": "a03",
+      "category": "A",
+      "titleZh": "双影",
+      "titleEn": "Twin Shadows",
+      "genre": "小提琴与大提琴二重奏 Violin & Cello Duet",
+      "language": "instrumental",
+      "dynamicTier": "A",
+      "focusBands": [
+        "200-500",
+        "2k-4k",
+        "8k-20k"
+      ],
+      "highlight": "小提琴与大提琴二重奏：琴箱木质共鸣、擦弦松香细节与高频泛音",
+      "durationSec": 161.46,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 54,
+      "files": {
+        "preview": "music/a03/preview.m4a",
+        "full": "music/a03/full.m4a",
+        "previewBytes": 1775038,
+        "fullBytes": 5104409,
+        "analysis": "music/a03/analysis_2049.json",
+        "cues": "music/a03/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -14.53,
+        "previewPeakDbfs": -2.75,
+        "previewPlrDb": 11.78,
+        "fullPlrDb": 13.96,
+        "fullLra": 8.8
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 18926,
+        "bandDb": {
+          "20-60": -45.66,
+          "60-200": -20.03,
+          "200-500": -18.15,
+          "500-2k": -18.95,
+          "2k-4k": -27.82,
+          "4k-8k": -40.35,
+          "8k-20k": -52.23
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 58,
+          "endSec": 78,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 80,
+          "endSec": 102,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "A04",
+      "slug": "a04",
+      "category": "A",
+      "titleZh": "金属与皮革",
+      "titleEn": "Skin & Steel",
+      "genre": "原声鼓组与金属打击乐 Percussion Reference",
+      "language": "instrumental",
+      "dynamicTier": "A",
+      "focusBands": [
+        "20-60",
+        "60-200",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "原声鼓组与金属打击乐：Kick/Snare 瞬态与 8–20 kHz 镲片三角铁空气感",
+      "durationSec": 151.05,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 48,
+      "files": {
+        "preview": "music/a04/preview.m4a",
+        "full": "music/a04/full.m4a",
+        "previewBytes": 1781862,
+        "fullBytes": 4887456,
+        "analysis": "music/a04/analysis_2049.json",
+        "cues": "music/a04/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.72,
+        "previewPeakDbfs": -2.19,
+        "previewPlrDb": 13.53,
+        "fullPlrDb": 13.94,
+        "fullLra": 6.18
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19011,
+        "bandDb": {
+          "20-60": -22.63,
+          "60-200": -15.93,
+          "200-500": -22.56,
+          "500-2k": -24.81,
+          "2k-4k": -33.38,
+          "4k-8k": -35.47,
+          "8k-20k": -41.31
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 52,
+          "endSec": 72,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 74,
+          "endSec": 96,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "A05",
+      "slug": "a05",
+      "category": "A",
+      "titleZh": "山河入梦",
+      "titleEn": "Echoes of Mountains",
+      "genre": "中国民族器乐合奏 Chinese Traditional Ensemble",
+      "language": "instrumental",
+      "dynamicTier": "B",
+      "focusBands": [
+        "60-200",
+        "500-2k",
+        "2k-4k",
+        "8k-20k"
+      ],
+      "highlight": "中国民族器乐合奏：古筝拨弦瞬态、二胡中频、竹笛高频气声与大鼓下潜",
+      "durationSec": 170.48,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 95,
+      "files": {
+        "preview": "music/a05/preview.m4a",
+        "full": "music/a05/full.m4a",
+        "previewBytes": 1778269,
+        "fullBytes": 5448031,
+        "analysis": "music/a05/analysis_2049.json",
+        "cues": "music/a05/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -14.91,
+        "previewPeakDbfs": -2.28,
+        "previewPlrDb": 12.63,
+        "fullPlrDb": 13.96,
+        "fullLra": 9.73
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 20004,
+        "bandDb": {
+          "20-60": -21.13,
+          "60-200": -18.27,
+          "200-500": -20.65,
+          "500-2k": -19.79,
+          "2k-4k": -30.35,
+          "4k-8k": -36.2,
+          "8k-20k": -42.34
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 99,
+          "endSec": 119,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 121,
+          "endSec": 143,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "A06",
+      "slug": "a06",
+      "category": "A",
+      "titleZh": "木纹",
+      "titleEn": "Woodgrain",
+      "genre": "钢弦木吉他指弹 Acoustic Fingerstyle Guitar",
+      "language": "instrumental",
+      "dynamicTier": "B",
+      "focusBands": [
+        "200-500",
+        "2k-4k",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "钢弦木吉他指弹：拨弦清晰度、滑弦微动态与琴箱低中频共鸣",
+      "durationSec": 154.74,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 36,
+      "files": {
+        "preview": "music/a06/preview.m4a",
+        "full": "music/a06/full.m4a",
+        "previewBytes": 1779891,
+        "fullBytes": 4655086,
+        "analysis": "music/a06/analysis_2049.json",
+        "cues": "music/a06/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -16.02,
+        "previewPeakDbfs": -2.75,
+        "previewPlrDb": 13.27,
+        "fullPlrDb": 13.94,
+        "fullLra": 8.97
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19122,
+        "bandDb": {
+          "20-60": -47.51,
+          "60-200": -20.11,
+          "200-500": -18.68,
+          "500-2k": -22.04,
+          "2k-4k": -35.93,
+          "4k-8k": -41.55,
+          "8k-20k": -49.17
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 40,
+          "endSec": 60,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 62,
+          "endSec": 84,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": false,
+        "tracks": null,
+        "note": "solo_acoustic_guitar"
+      }
+    },
+    {
+      "id": "A07",
+      "slug": "a07",
+      "category": "A",
+      "titleZh": "午夜蓝调酒馆",
+      "titleEn": "Midnight Session",
+      "genre": "爵士器乐四重奏 Jazz Quartet",
+      "language": "instrumental",
+      "dynamicTier": "B",
+      "focusBands": [
+        "60-200",
+        "500-2k",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "爵士器乐四重奏：萨克斯气感、倍大提琴拨弦与军鼓刷微动态",
+      "durationSec": 169.09,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 56,
+      "files": {
+        "preview": "music/a07/preview.m4a",
+        "full": "music/a07/full.m4a",
+        "previewBytes": 1780141,
+        "fullBytes": 5430622,
+        "analysis": "music/a07/analysis_2049.json",
+        "cues": "music/a07/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.36,
+        "previewPeakDbfs": -2.5,
+        "previewPlrDb": 12.86,
+        "fullPlrDb": 13.94,
+        "fullLra": 4.98
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 20013,
+        "bandDb": {
+          "20-60": -25.41,
+          "60-200": -17.04,
+          "200-500": -21.45,
+          "500-2k": -21.25,
+          "2k-4k": -28.98,
+          "4k-8k": -37.07,
+          "8k-20k": -43.01
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 60,
+          "endSec": 80,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 82,
+          "endSec": 104,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "A08",
+      "slug": "a08",
+      "category": "A",
+      "titleZh": "赤色舞步",
+      "titleEn": "Scarlet Steps",
+      "genre": "纯弗拉门戈 Flamenco",
+      "language": "instrumental",
+      "dynamicTier": "B",
+      "focusBands": [
+        "2k-4k",
+        "4k-8k"
+      ],
+      "highlight": "纯弗拉门戈：尼龙弦扫弦、立体声 Palmas 拍手与 Cajón 瞬态分离",
+      "durationSec": 159.88,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 69,
+      "files": {
+        "preview": "music/a08/preview.m4a",
+        "full": "music/a08/full.m4a",
+        "previewBytes": 1787985,
+        "fullBytes": 5152269,
+        "analysis": "music/a08/analysis_2049.json",
+        "cues": "music/a08/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.55,
+        "previewPeakDbfs": -2.19,
+        "previewPlrDb": 13.35,
+        "fullPlrDb": 13.93,
+        "fullLra": 4.89
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19960,
+        "bandDb": {
+          "20-60": -23.12,
+          "60-200": -17.16,
+          "200-500": -20.86,
+          "500-2k": -23.52,
+          "2k-4k": -31.29,
+          "4k-8k": -34.19,
+          "8k-20k": -37.03
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 73,
+          "endSec": 93,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 95,
+          "endSec": 117,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "A09",
+      "slug": "a09",
+      "category": "A",
+      "titleZh": "穹顶之下",
+      "titleEn": "Beneath the Vault",
+      "genre": "教堂管风琴与合唱 Cathedral Pipe Organ & Choir",
+      "language": "la",
+      "dynamicTier": "A",
+      "focusBands": [
+        "20-60",
+        "500-2k",
+        "8k-20k"
+      ],
+      "highlight": "教堂管风琴与合唱：32 英尺极低音踏板、纯元音混声合唱与大空间残响",
+      "durationSec": 173.89,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 113,
+      "files": {
+        "preview": "music/a09/preview.m4a",
+        "full": "music/a09/full.m4a",
+        "previewBytes": 1775252,
+        "fullBytes": 5521504,
+        "analysis": "music/a09/analysis_2049.json",
+        "cues": "music/a09/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -14.5,
+        "previewPeakDbfs": -3.1,
+        "previewPlrDb": 11.41,
+        "fullPlrDb": 13.18,
+        "fullLra": 6.98
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 18765,
+        "bandDb": {
+          "20-60": -34.28,
+          "60-200": -22.07,
+          "200-500": -20.23,
+          "500-2k": -16.95,
+          "2k-4k": -28.95,
+          "4k-8k": -38.97,
+          "8k-20k": -47.03
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 117,
+          "endSec": 137,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 139,
+          "endSec": 161,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "B01",
+      "slug": "b01",
+      "category": "B",
+      "titleZh": "向光",
+      "titleEn": "Ascend",
+      "genre": "男高音 Tenor",
+      "language": "en",
+      "dynamicTier": "B",
+      "focusBands": [
+        "500-2k",
+        "2k-4k"
+      ],
+      "highlight": "抒情男高音：自然开口元音、中高频穿透力与无压迫感胸声过渡",
+      "durationSec": 164.65,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 77,
+      "files": {
+        "preview": "music/b01/preview.m4a",
+        "full": "music/b01/full.m4a",
+        "previewBytes": 1777946,
+        "fullBytes": 5295969,
+        "analysis": "music/b01/analysis_2049.json",
+        "cues": "music/b01/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.39,
+        "previewPeakDbfs": -2.66,
+        "previewPlrDb": 12.73,
+        "fullPlrDb": 13.95,
+        "fullLra": 6.05
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19960,
+        "bandDb": {
+          "20-60": -33.73,
+          "60-200": -20.07,
+          "200-500": -19.68,
+          "500-2k": -19.43,
+          "2k-4k": -31.07,
+          "4k-8k": -39.3,
+          "8k-20k": -41.39
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 81,
+          "endSec": 101,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 103,
+          "endSec": 125,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "B02",
+      "slug": "b02",
+      "category": "B",
+      "titleZh": "旧信",
+      "titleEn": "Letters",
+      "genre": "男中音近讲 Baritone Intimate",
+      "language": "en",
+      "dynamicTier": "B",
+      "focusBands": [
+        "200-500",
+        "500-2k"
+      ],
+      "highlight": "近讲男中音：贴耳吐字、气声爆破音与 150–500 Hz 胸腔厚度",
+      "durationSec": 159.92,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 57,
+      "files": {
+        "preview": "music/b02/preview.m4a",
+        "full": "music/b02/full.m4a",
+        "previewBytes": 1778444,
+        "fullBytes": 5145912,
+        "analysis": "music/b02/analysis_2049.json",
+        "cues": "music/b02/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.4,
+        "previewPeakDbfs": -2.59,
+        "previewPlrDb": 12.8,
+        "fullPlrDb": 13.94,
+        "fullLra": 6.01
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19840,
+        "bandDb": {
+          "20-60": -25.02,
+          "60-200": -19.5,
+          "200-500": -20.22,
+          "500-2k": -19.71,
+          "2k-4k": -31.05,
+          "4k-8k": -36.81,
+          "8k-20k": -39.79
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 61,
+          "endSec": 81,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 83,
+          "endSec": 105,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "B03",
+      "slug": "b03",
+      "category": "B",
+      "titleZh": "深岸",
+      "titleEn": "Deep Shore",
+      "genre": "男低音 Bass Vocal",
+      "language": "en",
+      "dynamicTier": "B",
+      "focusBands": [
+        "60-200",
+        "200-500"
+      ],
+      "highlight": "深沉男低音：65–250 Hz 磁性胸腔共鸣与防浑浊清晰度",
+      "durationSec": 159.84,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 60,
+      "files": {
+        "preview": "music/b03/preview.m4a",
+        "full": "music/b03/full.m4a",
+        "previewBytes": 1776054,
+        "fullBytes": 5157022,
+        "analysis": "music/b03/analysis_2049.json",
+        "cues": "music/b03/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.25,
+        "previewPeakDbfs": -2.72,
+        "previewPlrDb": 12.53,
+        "fullPlrDb": 13.96,
+        "fullLra": 8
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19887,
+        "bandDb": {
+          "20-60": -34.78,
+          "60-200": -20.55,
+          "200-500": -19.56,
+          "500-2k": -18.96,
+          "2k-4k": -32.42,
+          "4k-8k": -35.97,
+          "8k-20k": -40.21
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 64,
+          "endSec": 84,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 86,
+          "endSec": 108,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "B04",
+      "slug": "b04",
+      "category": "B",
+      "titleZh": "天穹",
+      "titleEn": "Skyline",
+      "genre": "女高音古典美声 Classical Soprano",
+      "language": "la",
+      "dynamicTier": "A",
+      "focusBands": [
+        "2k-4k",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "古典美声女高音：纯净拉丁元音与 2–8 kHz 高音泛音顺滑度",
+      "durationSec": 165,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 97,
+      "files": {
+        "preview": "music/b04/preview.m4a",
+        "full": "music/b04/full.m4a",
+        "previewBytes": 1776020,
+        "fullBytes": 5304689,
+        "analysis": "music/b04/analysis_2049.json",
+        "cues": "music/b04/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.02,
+        "previewPeakDbfs": -2.91,
+        "previewPlrDb": 12.12,
+        "fullPlrDb": 13.34,
+        "fullLra": 7.55
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 17376,
+        "bandDb": {
+          "20-60": -26.43,
+          "60-200": -22.51,
+          "200-500": -19.16,
+          "500-2k": -18.15,
+          "2k-4k": -31.67,
+          "4k-8k": -45.25,
+          "8k-20k": -45.57
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 101,
+          "endSec": 121,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 123,
+          "endSec": 145,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "B05",
+      "slug": "b05",
+      "category": "B",
+      "titleZh": "微光",
+      "titleEn": "Glimmer",
+      "genre": "女中音齿音专项 Mezzo-Soprano Sibilance",
+      "language": "en",
+      "dynamicTier": "B",
+      "focusBands": [
+        "2k-4k",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "女中音齿音专项：高密度英文 s/sh/t/ch 齿音与清唱/伴奏对比",
+      "durationSec": 160.08,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 71,
+      "files": {
+        "preview": "music/b05/preview.m4a",
+        "full": "music/b05/full.m4a",
+        "previewBytes": 1776556,
+        "fullBytes": 5138994,
+        "analysis": "music/b05/analysis_2049.json",
+        "cues": "music/b05/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.25,
+        "previewPeakDbfs": -2.73,
+        "previewPlrDb": 12.52,
+        "fullPlrDb": 13.96,
+        "fullLra": 6.39
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19670,
+        "bandDb": {
+          "20-60": -25.84,
+          "60-200": -18.76,
+          "200-500": -19.52,
+          "500-2k": -19.82,
+          "2k-4k": -33.57,
+          "4k-8k": -37.36,
+          "8k-20k": -42.08
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 75,
+          "endSec": 95,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 97,
+          "endSec": 119,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "B06",
+      "slug": "b06",
+      "category": "B",
+      "titleZh": "暮色",
+      "titleEn": "Dusk",
+      "genre": "女低音爵士慢板 Jazz Contralto",
+      "language": "en",
+      "dynamicTier": "B",
+      "focusBands": [
+        "200-500",
+        "500-2k"
+      ],
+      "highlight": "爵士女低音慢板：磁性低沉女声与倍大提琴低中频分离度",
+      "durationSec": 165.52,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 99,
+      "files": {
+        "preview": "music/b06/preview.m4a",
+        "full": "music/b06/full.m4a",
+        "previewBytes": 1780102,
+        "fullBytes": 5322849,
+        "analysis": "music/b06/analysis_2049.json",
+        "cues": "music/b06/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.88,
+        "previewPeakDbfs": -2.31,
+        "previewPlrDb": 13.56,
+        "fullPlrDb": 13.96,
+        "fullLra": 7.54
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19758,
+        "bandDb": {
+          "20-60": -25.28,
+          "60-200": -18.33,
+          "200-500": -21.14,
+          "500-2k": -20.59,
+          "2k-4k": -33.37,
+          "4k-8k": -37.13,
+          "8k-20k": -40.2
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 103,
+          "endSec": 123,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 125,
+          "endSec": 147,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "B07",
+      "slug": "b07",
+      "category": "B",
+      "titleZh": "众声",
+      "titleEn": "Voices",
+      "genre": "混声阿卡贝拉 SATB A Cappella",
+      "language": "la",
+      "dynamicTier": "A",
+      "focusBands": [
+        "200-500",
+        "500-2k",
+        "2k-4k"
+      ],
+      "highlight": "无伴奏阿卡贝拉 SATB：四声部立体声结像与纯净人声染色检验",
+      "durationSec": 159.19,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 94,
+      "files": {
+        "preview": "music/b07/preview.m4a",
+        "full": "music/b07/full.m4a",
+        "previewBytes": 1775147,
+        "fullBytes": 4997247,
+        "analysis": "music/b07/analysis_2049.json",
+        "cues": "music/b07/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -14.92,
+        "previewPeakDbfs": -2.7,
+        "previewPlrDb": 12.22,
+        "fullPlrDb": 13.97,
+        "fullLra": 11.05
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 18103,
+        "bandDb": {
+          "20-60": -52.96,
+          "60-200": -26.49,
+          "200-500": -20.76,
+          "500-2k": -16.56,
+          "2k-4k": -34.72,
+          "4k-8k": -41.86,
+          "8k-20k": -46.72
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 98,
+          "endSec": 118,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 120,
+          "endSec": 142,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": false,
+        "tracks": null,
+        "note": "unaccompanied_satb_acappella"
+      }
+    },
+    {
+      "id": "C01",
+      "slug": "c01",
+      "category": "C",
+      "titleZh": "城南晚风",
+      "titleEn": "Evening Breeze",
+      "genre": "现代流行抒情 Pop Ballad",
+      "language": "en",
+      "dynamicTier": "C",
+      "focusBands": [
+        "200-500",
+        "500-2k",
+        "2k-4k"
+      ],
+      "highlight": "现代流行抒情基准：人声与钢琴/弦乐/节奏组均衡结像参考",
+      "durationSec": 170.09,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 106,
+      "files": {
+        "preview": "music/c01/preview.m4a",
+        "full": "music/c01/full.m4a",
+        "previewBytes": 1780577,
+        "fullBytes": 5481377,
+        "analysis": "music/c01/analysis_2049.json",
+        "cues": "music/c01/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.15,
+        "previewPeakDbfs": -2.47,
+        "previewPlrDb": 12.67,
+        "fullPlrDb": 13.95,
+        "fullLra": 7.68
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 20010,
+        "bandDb": {
+          "20-60": -23.86,
+          "60-200": -19.02,
+          "200-500": -20.64,
+          "500-2k": -20.42,
+          "2k-4k": -27.33,
+          "4k-8k": -33.39,
+          "8k-20k": -35.93
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 110,
+          "endSec": 130,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 132,
+          "endSec": 154,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "C02",
+      "slug": "c02",
+      "category": "C",
+      "titleZh": "霓虹大道",
+      "titleEn": "Neon Avenue",
+      "genre": "欧美现代流行 Synth Pop",
+      "language": "en",
+      "dynamicTier": "C",
+      "focusBands": [
+        "60-200",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "欧美现代 Synth Pop：电子鼓低频弹性、清脆合成器与英文女声亮度",
+      "durationSec": 163.86,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 94,
+      "files": {
+        "preview": "music/c02/preview.m4a",
+        "full": "music/c02/full.m4a",
+        "previewBytes": 1780577,
+        "fullBytes": 5283425,
+        "analysis": "music/c02/analysis_2049.json",
+        "cues": "music/c02/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.88,
+        "previewPeakDbfs": -3.1,
+        "previewPlrDb": 12.78,
+        "fullPlrDb": 13.9,
+        "fullLra": 3.48
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 20010,
+        "bandDb": {
+          "20-60": -21.28,
+          "60-200": -19.34,
+          "200-500": -22.69,
+          "500-2k": -21.59,
+          "2k-4k": -28.8,
+          "4k-8k": -31.68,
+          "8k-20k": -34.24
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 98,
+          "endSec": 118,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 120,
+          "endSec": 142,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "C03",
+      "slug": "c03",
+      "category": "C",
+      "titleZh": "远方来信",
+      "titleEn": "Postcard",
+      "genre": "原声民谣弹唱 Acoustic Folk",
+      "language": "en",
+      "dynamicTier": "B",
+      "focusBands": [
+        "200-500",
+        "500-2k",
+        "4k-8k"
+      ],
+      "highlight": "原声民谣弹唱：松弛自然人声、木吉他与口琴位置层次",
+      "durationSec": 165.15,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 66,
+      "files": {
+        "preview": "music/c03/preview.m4a",
+        "full": "music/c03/full.m4a",
+        "previewBytes": 1781389,
+        "fullBytes": 5297252,
+        "analysis": "music/c03/analysis_2049.json",
+        "cues": "music/c03/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.77,
+        "previewPeakDbfs": -2.4,
+        "previewPlrDb": 13.37,
+        "fullPlrDb": 13.94,
+        "fullLra": 4.43
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 20016,
+        "bandDb": {
+          "20-60": -20.76,
+          "60-200": -17.25,
+          "200-500": -21.52,
+          "500-2k": -22.71,
+          "2k-4k": -31.53,
+          "4k-8k": -34.76,
+          "8k-20k": -36.86
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 70,
+          "endSec": 90,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 92,
+          "endSec": 114,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "C04",
+      "slug": "c04",
+      "category": "C",
+      "titleZh": "丝绒时刻",
+      "titleEn": "Velvet Hours",
+      "genre": "R&B / Neo-Soul",
+      "language": "en",
+      "dynamicTier": "C",
+      "focusBands": [
+        "20-60",
+        "60-200",
+        "500-2k",
+        "8k-20k"
+      ],
+      "highlight": "现代 R&B / Neo-Soul：弹性深低频、丝滑气声转音与 Rhodes 电钢",
+      "durationSec": 165.2,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 88,
+      "files": {
+        "preview": "music/c04/preview.m4a",
+        "full": "music/c04/full.m4a",
+        "previewBytes": 1780245,
+        "fullBytes": 5324085,
+        "analysis": "music/c04/analysis_2049.json",
+        "cues": "music/c04/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -16.21,
+        "previewPeakDbfs": -2.33,
+        "previewPlrDb": 13.88,
+        "fullPlrDb": 13.94,
+        "fullLra": 2.54
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 20013,
+        "bandDb": {
+          "20-60": -18.94,
+          "60-200": -18.15,
+          "200-500": -22.05,
+          "500-2k": -24.03,
+          "2k-4k": -32.43,
+          "4k-8k": -33.43,
+          "8k-20k": -35.85
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 92,
+          "endSec": 112,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 114,
+          "endSec": 136,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "C05",
+      "slug": "c05",
+      "category": "C",
+      "titleZh": "电流律动",
+      "titleEn": "Electric Pulse",
+      "genre": "Funk / Slap Bass",
+      "language": "en",
+      "dynamicTier": "C",
+      "focusBands": [
+        "60-200",
+        "200-500",
+        "2k-4k",
+        "4k-8k"
+      ],
+      "highlight": "Funk / Slap Bass：鼓组/Slap 贝斯/吉他/铜管分层进入与强瞬态律动",
+      "durationSec": 162.57,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 101,
+      "files": {
+        "preview": "music/c05/preview.m4a",
+        "full": "music/c05/full.m4a",
+        "previewBytes": 1783327,
+        "fullBytes": 5200810,
+        "analysis": "music/c05/analysis_2049.json",
+        "cues": "music/c05/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -16.25,
+        "previewPeakDbfs": -2.45,
+        "previewPlrDb": 13.8,
+        "fullPlrDb": 13.94,
+        "fullLra": 2.76
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 20010,
+        "bandDb": {
+          "20-60": -22.56,
+          "60-200": -17.84,
+          "200-500": -23.42,
+          "500-2k": -24.02,
+          "2k-4k": -29.38,
+          "4k-8k": -31.3,
+          "8k-20k": -36.25
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 105,
+          "endSec": 125,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 127,
+          "endSec": 149,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "D01",
+      "slug": "d01",
+      "category": "D",
+      "titleZh": "深潜",
+      "titleEn": "Submerged",
+      "genre": "EDM / Melodic Techno (Sub-Bass)",
+      "language": "instrumental",
+      "dynamicTier": "D",
+      "focusBands": [
+        "20-60",
+        "60-200",
+        "8k-20k"
+      ],
+      "highlight": "EDM Melodic Techno：20–60 Hz 稳态正弦极低频与干脆 Kick 分离",
+      "durationSec": 160.2,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 86,
+      "files": {
+        "preview": "music/d01/preview.m4a",
+        "full": "music/d01/full.m4a",
+        "previewBytes": 1782095,
+        "fullBytes": 5183018,
+        "analysis": "music/d01/analysis_2049.json",
+        "cues": "music/d01/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.27,
+        "previewPeakDbfs": -1.88,
+        "previewPlrDb": 13.39,
+        "fullPlrDb": 13.95,
+        "fullLra": 9.16
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 18741,
+        "bandDb": {
+          "20-60": -16.73,
+          "60-200": -15.41,
+          "200-500": -23.34,
+          "500-2k": -26.58,
+          "2k-4k": -36.02,
+          "4k-8k": -37.26,
+          "8k-20k": -41.32
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 90,
+          "endSec": 110,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 112,
+          "endSec": 134,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "D02",
+      "slug": "d02",
+      "category": "D",
+      "titleZh": "烟火与弦",
+      "titleEn": "Smoke & Strings",
+      "genre": "传统蓝调 Blues",
+      "language": "en",
+      "dynamicTier": "B",
+      "focusBands": [
+        "200-500",
+        "2k-4k",
+        "4k-8k"
+      ],
+      "highlight": "传统电声蓝调：清音转暖过载电吉他弯音、2–6 kHz 颗粒感与沙哑人声",
+      "durationSec": 169.96,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 62,
+      "files": {
+        "preview": "music/d02/preview.m4a",
+        "full": "music/d02/full.m4a",
+        "previewBytes": 1780305,
+        "fullBytes": 5485533,
+        "analysis": "music/d02/analysis_2049.json",
+        "cues": "music/d02/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.82,
+        "previewPeakDbfs": -2.6,
+        "previewPlrDb": 13.22,
+        "fullPlrDb": 13.95,
+        "fullLra": 3.84
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19822,
+        "bandDb": {
+          "20-60": -21.39,
+          "60-200": -18.88,
+          "200-500": -20.7,
+          "500-2k": -22.23,
+          "2k-4k": -29.88,
+          "4k-8k": -35.23,
+          "8k-20k": -39.13
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 66,
+          "endSec": 86,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 88,
+          "endSec": 110,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "D03",
+      "slug": "d03",
+      "category": "D",
+      "titleZh": "钢铁地平线",
+      "titleEn": "Iron Horizon",
+      "genre": "硬摇滚/前卫金属 Hard Rock & Metal",
+      "language": "en",
+      "dynamicTier": "D",
+      "focusBands": [
+        "60-200",
+        "2k-4k",
+        "4k-8k"
+      ],
+      "highlight": "硬摇滚/前卫金属：左右分置失真吉他与双踩高密度分离度防糊测试",
+      "durationSec": 164.84,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 61,
+      "files": {
+        "preview": "music/d03/preview.m4a",
+        "full": "music/d03/full.m4a",
+        "previewBytes": 1778291,
+        "fullBytes": 5276801,
+        "analysis": "music/d03/analysis_2049.json",
+        "cues": "music/d03/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -16.4,
+        "previewPeakDbfs": -2.37,
+        "previewPlrDb": 14.03,
+        "fullPlrDb": 13.93,
+        "fullLra": 2.79
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19872,
+        "bandDb": {
+          "20-60": -24.09,
+          "60-200": -18.81,
+          "200-500": -24.04,
+          "500-2k": -22.25,
+          "2k-4k": -28.09,
+          "4k-8k": -31.46,
+          "8k-20k": -37.31
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 65,
+          "endSec": 85,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 87,
+          "endSec": 109,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "D04",
+      "slug": "d04",
+      "category": "D",
+      "titleZh": "低重力",
+      "titleEn": "Low Gravity",
+      "genre": "嘻哈/Trap Hip-Hop",
+      "language": "en",
+      "dynamicTier": "D",
+      "focusBands": [
+        "20-60",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "Hip-Hop / Trap：30–70 Hz 808 长尾衰减、贴耳说唱与高速 Hi-Hat",
+      "durationSec": 158.01,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 17,
+      "files": {
+        "preview": "music/d04/preview.m4a",
+        "full": "music/d04/full.m4a",
+        "previewBytes": 1778273,
+        "fullBytes": 5080192,
+        "analysis": "music/d04/analysis_2049.json",
+        "cues": "music/d04/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -16.3,
+        "previewPeakDbfs": -2.27,
+        "previewPlrDb": 14.03,
+        "fullPlrDb": 13.94,
+        "fullLra": 3.81
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19934,
+        "bandDb": {
+          "20-60": -15.75,
+          "60-200": -18.88,
+          "200-500": -24.3,
+          "500-2k": -24.57,
+          "2k-4k": -32.29,
+          "4k-8k": -32.36,
+          "8k-20k": -36.52
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 17,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 21,
+          "endSec": 41,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 43,
+          "endSec": 65,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "D05",
+      "slug": "d05",
+      "category": "D",
+      "titleZh": "光速境界",
+      "titleEn": "Beyond Light",
+      "genre": "ACG / J-Pop Anime Rock",
+      "language": "ja",
+      "dynamicTier": "C",
+      "focusBands": [
+        "2k-4k",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "ACG / J-Pop 动漫摇滚：明亮高频女声在高速高密度编曲下的抗掩蔽能力",
+      "durationSec": 165,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 102,
+      "files": {
+        "preview": "music/d05/preview.m4a",
+        "full": "music/d05/full.m4a",
+        "previewBytes": 1779641,
+        "fullBytes": 5302251,
+        "analysis": "music/d05/analysis_2049.json",
+        "cues": "music/d05/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -15.98,
+        "previewPeakDbfs": -2.96,
+        "previewPlrDb": 13.02,
+        "fullPlrDb": 13.92,
+        "fullLra": 4.51
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 20001,
+        "bandDb": {
+          "20-60": -24.99,
+          "60-200": -19.76,
+          "200-500": -23.14,
+          "500-2k": -20.92,
+          "2k-4k": -27.27,
+          "4k-8k": -32.47,
+          "8k-20k": -36.47
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 106,
+          "endSec": 126,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 128,
+          "endSec": 150,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "D06",
+      "slug": "d06",
+      "category": "D",
+      "titleZh": "创世回响",
+      "titleEn": "Genesis",
+      "genre": "混合史诗电影配乐 Hybrid Cinematic OST",
+      "language": "instrumental",
+      "dynamicTier": "A",
+      "focusBands": [
+        "20-60",
+        "60-200",
+        "500-2k",
+        "8k-20k"
+      ],
+      "highlight": "混合史诗电影配乐 OST：极弱铺垫到管弦+电子 Sub Drop 的极限动态反差",
+      "durationSec": 172.82,
+      "previewDurationSec": 55,
+      "previewOffsetSec": 87,
+      "files": {
+        "preview": "music/d06/preview.m4a",
+        "full": "music/d06/full.m4a",
+        "previewBytes": 1778461,
+        "fullBytes": 5541623,
+        "analysis": "music/d06/analysis_2049.json",
+        "cues": "music/d06/cues.json"
+      },
+      "loudness": {
+        "previewLufsI": -14.28,
+        "previewPeakDbfs": -2.56,
+        "previewPlrDb": 11.71,
+        "fullPlrDb": 13.92,
+        "fullLra": 11.9
+      },
+      "spectrum": {
+        "bwCutoff99Hz": 19978,
+        "bandDb": {
+          "20-60": -18.61,
+          "60-200": -17.22,
+          "200-500": -21.31,
+          "500-2k": -18.95,
+          "2k-4k": -28.32,
+          "4k-8k": -34.29,
+          "8k-20k": -40.88
+        }
+      },
+      "cues": [
+        {
+          "id": "intro",
+          "label": "前奏细节",
+          "startSec": 0,
+          "endSec": 24,
+          "inPreview": false
+        },
+        {
+          "id": "core_a",
+          "label": "核心对比 A",
+          "startSec": 91,
+          "endSec": 111,
+          "inPreview": true,
+          "previewStartSec": 4,
+          "previewEndSec": 24
+        },
+        {
+          "id": "core_b",
+          "label": "高潮对比 B",
+          "startSec": 113,
+          "endSec": 135,
+          "inPreview": true,
+          "previewStartSec": 26,
+          "previewEndSec": 48
+        }
+      ],
+      "stems": {
+        "available": false,
+        "archived": true,
+        "tracks": [
+          "bass",
+          "drums",
+          "other",
+          "vocals"
+        ],
+        "note": null
+      }
+    }
+  ],
+  "signals": [
+    {
+      "id": "T01",
+      "category": "T",
+      "titleZh": "粉红噪声",
+      "titleEn": "Pink Noise",
+      "focusBands": [
+        "20-60",
+        "60-200",
+        "200-500",
+        "500-2k",
+        "2k-4k",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "全频能量均衡参考，快速听辨整体偏亮/偏暗或中频凹陷"
+    },
+    {
+      "id": "T02",
+      "category": "T",
+      "titleZh": "对数扫频",
+      "titleEn": "20Hz-20kHz Log Sweep",
+      "focusBands": [
+        "20-60",
+        "500-2k",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "20 Hz 至 20 kHz 连续扫频，定位局部峰谷与高频滚降点"
+    },
+    {
+      "id": "T03",
+      "category": "T",
+      "titleZh": "合成和弦",
+      "titleEn": "Harmonic Chord",
+      "focusBands": [
+        "200-500",
+        "500-2k",
+        "2k-4k"
+      ],
+      "highlight": "多音阶谐波和弦，检验中频染色与音色厚薄"
+    },
+    {
+      "id": "T04",
+      "category": "T",
+      "titleZh": "极低频阶梯正弦",
+      "titleEn": "Sub-Bass Stepped Sine",
+      "focusBands": [
+        "20-60",
+        "60-200"
+      ],
+      "highlight": "20/25/31.5/40/50/63 Hz 逐级测试极低频下潜与量感"
+    },
+    {
+      "id": "T05",
+      "category": "T",
+      "titleZh": "七频段带限粉噪",
+      "titleEn": "7-Band Limited Noise",
+      "focusBands": [
+        "20-60",
+        "60-200",
+        "200-500",
+        "500-2k",
+        "2k-4k",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "与频段条对齐的七段轮播粉噪，逐段对比耳机差异"
+    },
+    {
+      "id": "T06",
+      "category": "T",
+      "titleZh": "11 点中心频率",
+      "titleEn": "11-Point Center Freqs",
+      "focusBands": [
+        "60-200",
+        "500-2k",
+        "2k-4k",
+        "4k-8k",
+        "8k-20k"
+      ],
+      "highlight": "31 Hz 至 16 kHz 11 个标准倍频程中心点纯音"
+    },
+    {
+      "id": "T07",
+      "category": "T",
+      "titleZh": "低频脉冲与鼓点",
+      "titleEn": "Low-Freq Impulse",
+      "focusBands": [
+        "20-60",
+        "60-200",
+        "200-500"
+      ],
+      "highlight": "短促低频冲击与干净衰减，检验低频瞬态与收放速度"
+    },
+    {
+      "id": "T08",
+      "category": "T",
+      "titleZh": "声道与相位检查",
+      "titleEn": "L/R & Phase Check",
+      "focusBands": [
+        "200-500",
+        "500-2k"
+      ],
+      "highlight": "左/右独立发声、同相居中与反相扩散检验"
+    }
+  ]
+}

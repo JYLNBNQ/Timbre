@@ -1,6 +1,6 @@
 // js/spectrum.js
 const count=60;
-const marks=[31,63,125,250,500,1000,2000,4000,6300,10000,16000];
+import {tones as marks} from './signals.js';
 export class Spectrum {
  constructor(player,canvas,toggle){
   this.player=player;
@@ -44,7 +44,7 @@ export class Spectrum {
   });
  }
  running(){
-  return this.toggle.checked && this.player.src && this.player.ctx.state==='running';
+  return this.toggle.checked && this.player.isPlaying() && this.player.ctx.state==='running';
  }
  wake(){
   if(this.grid&&!document.hidden&&!this.frame&&(this.running()||this.fading))
