@@ -10,7 +10,10 @@ const $=id=>document.getElementById(id),put=(id,text)=>$(id).textContent=text;
 const ctx=new AudioContext(),player=new Player(ctx,s=>put('audioInfo',s));
 const spectrum=new Spectrum(player,$('chart'),$('spectrum'));
 
-const all=Array.from(records.values());
+// Keep all original measurement records in data.js for DSP validation.
+// Restrict X3 to its Dynaudio tuning in both wearing and target selectors.
+const all=Array.from(records.values()).filter(m=>m.headphoneId!=='x3'||m.mode==='丹拿特调');
+
 const compare=new Intl.Collator('en',{sensitivity:'base',numeric:true}).compare;
 
 const wearable=Array.from(products.values())
@@ -36,9 +39,25 @@ const color=i=>[
  '#eef18e','#ffa28a','#9bdeff','#d9e8a1'
 ][i];
 
+// Single-record tuning names that should remain visible in product titles.
+const tuningModes=new Set([
+ '丹拿特调',
+ '红管',
+ '金管',
+ '银管',
+ '蓝管',
+ 'B 管'
+]);
+
 function title(m){
  const name=products.get(m.headphoneId).displayName;
- const show=multiMode(m.headphoneId)||!['原配','标准测量'].includes(m.mode);
+
+ // Multiple modes measured by the same source represent selectable tunings.
+ // Measurement notes from separate sources stay out of the main title.
+ const show=tuningModes.has(m.mode)||measurements(m.headphoneId).some(
+  other=>other.sourceId===m.sourceId&&other.mode!==m.mode
+ );
+
  return show&&m.mode?name+' · '+m.mode:name;
 }
 
@@ -80,15 +99,19 @@ function row(id,code,text,sub,fn,on,ink){
  const tag=document.createElement('b');
  const s=document.createElement('span');
  const small=document.createElement('small');
+
  tag.textContent=code;
  s.textContent=text;
  small.textContent=sub;
+
  s.append(small);
  b.append(tag,s);
+
  return b;
 }
 
-// Optional preferences for existing products. New products use their first record.
+// Optional preferences for existing products.
+// New products use their first available measurement.
 const preferred=new Map([
  ['x3',m=>m.mode==='丹拿特调'],
  ['alba',m=>m.sourceId==='ag'],
@@ -99,7 +122,10 @@ const preferred=new Map([
 const modes=Object.create(null);
 
 for(const h of wearable){
- const id=h.headphoneId,list=measurements(id),pref=preferred.get(id);
+ const id=h.headphoneId;
+ const list=measurements(id);
+ const pref=preferred.get(id);
+
  modes[id]=(pref&&list.find(pref)||list[0])?.measurementId??null;
 }
 
@@ -113,13 +139,17 @@ function persist(){
 }
 
 function redrawModes(){
- const id=$('wear').value,mode=$('mode'),list=measurements(id);
+ const id=$('wear').value;
+ const mode=$('mode');
+ const list=measurements(id);
+
  const varied=multiMode(id);
  const sources=new Set(list.map(sourceLabel)).size>1;
 
  const label=!varied?'测量来源':sources?'调音模式与测量来源':'调音模式';
 
  mode.replaceChildren();
+
  mode.setAttribute(
   'aria-label',
   (products.get(id)?.displayName||'耳机')+' '+label
@@ -159,11 +189,12 @@ for(const [label,iem] of [
 
 if(Object.hasOwn(modes,'x3'))$('wear').value='x3';
 
-// Restore both the current and legacy preference formats.
-// Validate each measurement independently against its owning product.
+// Restore both current and legacy preference formats.
+// Validate against the filtered UI records to reject retired X3 modes.
 for(const storageKey of ['timbre-local-222','timbre-local-22']){
  try{
   const state=JSON.parse(localStorage.getItem(storageKey));
+
   if(!Array.isArray(state))continue;
 
   const [h,saved,a,v]=state;
@@ -172,7 +203,10 @@ for(const storageKey of ['timbre-local-222','timbre-local-22']){
 
   for(const id of Object.keys(modes)){
    const k=typeof saved==='string'?saved:saved?.[id];
-   if(records.get(k)?.headphoneId===id)modes[id]=k;
+
+   if(all.some(m=>m.measurementId===k&&m.headphoneId===id)){
+    modes[id]=k;
+   }
   }
 
   if(Array.isArray(a)){
@@ -186,6 +220,7 @@ for(const storageKey of ['timbre-local-222','timbre-local-22']){
 }
 
 redrawModes();
+
 put('rate',(ctx.sampleRate/1000)+' kHz · 本地处理');
 
 // Search dictionaries supplement the aliases stored in the product database.
@@ -246,7 +281,9 @@ function dialog(){
  for(const m of choices){
   if(!terms.every(term=>searchIndex.get(m).includes(term)))continue;
 
-  const id=m.measurementId,on=draft.includes(id),info=classify(a,m);
+  const id=m.measurementId;
+  const on=draft.includes(id);
+  const info=classify(a,m);
 
   const b=row('choices',on?'✓':'+',title(m),m.source,()=>{
    draft=on?draft.filter(k=>k!==id):draft.concat(id);
@@ -257,6 +294,7 @@ function dialog(){
  }
 
  put('save','完成 · '+draft.length+'/8');
+
  $('save').disabled=!a;
  $('clear').disabled=!a;
 }
@@ -269,6 +307,7 @@ $('choose').onclick=()=>{
 };
 
 $('query').oninput=dialog;
+
 $('cancel').onclick=()=>$('picker').close();
 
 $('clear').onclick=()=>{
@@ -287,6 +326,7 @@ function table(id,names,rows){
 
  for(const r of [names].concat(rows)){
   const tr=t.insertRow();
+
   for(const k of r)tr.insertCell().textContent=k;
  }
 
@@ -313,6 +353,7 @@ function debug(p){
 
   l.textContent=label+' · dB';
   v.textContent=fmt(val);
+
   d.append(l,v);
   $('stats').append(d);
  }
@@ -404,6 +445,7 @@ function chart(){
  const grid=layer(),lines=layer();
 
  let g=grid.getContext('2d');
+
  g.scale(d,d);
 
  const series=pro()&&p
@@ -430,9 +472,11 @@ function chart(){
   }
  }
 
- const show=$('spectrum').checked,right=show?32:17;
+ const show=$('spectrum').checked;
+ const right=show?32:17;
 
  bands.style.marginRight=right+'px';
+
  $('powerKey').hidden=!show;
 
  const eqVisible=$('eqVisible').checked;
@@ -461,6 +505,7 @@ function chart(){
 
   for(const f of frequencies){
    const x=X(f);
+
    g.moveTo(x,8);
    g.lineTo(x,h-24);
   }
@@ -479,6 +524,7 @@ function chart(){
   if(eqVisible)g.fillText(String(v),3,Y(v)+4);
 
   g.strokeStyle=v?'#314354':'#8eacbf';
+
   g.beginPath();
   g.moveTo(32,Y(v));
   g.lineTo(w-right,Y(v));
@@ -504,6 +550,7 @@ function chart(){
   if(occupied.some(([u,r])=>Math.abs(x-u)<r+size+4))continue;
 
   occupied.push([x,size]);
+
   g.fillText(label,x,h-6);
  }
 
@@ -532,6 +579,7 @@ function chart(){
   series.forEach(([a,col,dash,label],i)=>{
    g.strokeStyle=col;
    g.setLineDash(dash);
+
    g.lineWidth=pro()&&p?i===2?2.3:1.5:i===active?2.5:1.4;
    g.globalAlpha=pro()&&p||i===active ? .98 : .58;
 
@@ -542,6 +590,7 @@ function chart(){
    g.stroke();
 
    const el=document.createElement('span');
+
    el.style.color=col;
    el.textContent=(dash.length?'┄ ':'━ ')+label;
 
@@ -658,6 +707,7 @@ function choose(i){
  );
 
  $('blind').disabled=!profiles.length;
+
  put('blind',hidden?'揭晓型号':'随机盲听');
 
  $('choose').disabled=hidden;
@@ -720,6 +770,7 @@ function showCategory(id){
  $('categories').replaceChildren();
 
  const demo=$('demo');
+
  demo.replaceChildren();
 
  for(const [k,label] of Object.entries(categories)){
@@ -728,6 +779,7 @@ function showCategory(id){
   const count=document.createElement('span');
 
   count.textContent=n;
+
   b.append(count);
   b.disabled=!n;
  }
@@ -741,11 +793,13 @@ function showCategory(id){
   );
 
   placeholder.disabled=true;
+
   demo.add(placeholder);
  }
 
  for(const t of list){
   const title=[t.id,t.titleZh,t.titleEn].filter(Boolean).join(' · ');
+
   demo.add(new Option(title,t.id));
  }
 
@@ -756,6 +810,7 @@ function picks(){
  const wrap=$('recommendations');
 
  wrap.hidden=true;
+
  $('picks').replaceChildren();
 
  // Never expose recommendation reasons or directional clues in blind mode.
@@ -818,7 +873,9 @@ function render(){
 
    if(player.mode==='preview'&&!c.inPreview){
     const tag=document.createElement('small');
+
     tag.textContent='完整版';
+
     b.append(tag);
    }
   }
@@ -865,6 +922,7 @@ async function run(task,message='',gesture=true){
   // Start the audio context synchronously within the user gesture.
   if(gesture&&ctx.state!=='running'){
    const resumed=ctx.resume();
+
    const results=await Promise.allSettled([
     resumed,
     (async()=>task())()
@@ -925,6 +983,7 @@ async function change(t,mode,cue=null,jump=false){
 
 function switchTrack(t){
  if(!t)return;
+
  return run(()=>change(t,modeFor(t)),'正在准备音源');
 }
 
@@ -951,6 +1010,10 @@ function wearHint(a){
  if(!a)return '';
 
  if(a.estimated)return '使用平均基准估算';
+
+ if(a.headphoneId==='x3'){
+  return '请同步耳机对应调音模式，关闭额外音效';
+ }
 
  const h=products.get(a.headphoneId);
  const config=configs.get(a.configurationId);
@@ -1068,8 +1131,11 @@ $('match').onclick=()=>run(async()=>{
 $('play').onclick=()=>{
  if(player.busy){
   player.stop();
+
   $('play').disabled=true;
+
   put('play','▶ 播放');
+
   return;
  }
 
@@ -1081,6 +1147,7 @@ $('seek').oninput=()=>{
 
  try{
   player.seek(Number($('seek').value));
+
   updateClock();
  }catch(e){
   put('status',e.message);
@@ -1122,6 +1189,7 @@ player.onFailure=()=>run(
 player.onPeak=()=>{
  if(hidden){
   blindPeak=true;
+
   $('peakAlert').hidden=false;
  }
 };
@@ -1141,6 +1209,7 @@ $('blind').onclick=()=>{
 
  for(let i=order.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
+
   [order[i],order[j]]=[order[j],order[i]];
  }
 
