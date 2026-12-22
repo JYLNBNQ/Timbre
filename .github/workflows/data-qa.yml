@@ -1,0 +1,22 @@
+name: Timbre Data & DSP QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Timbre data, schema, syntax, and DSP invariants check
+        run: node scripts/validate_data.mjs
