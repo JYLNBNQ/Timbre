@@ -6,7 +6,7 @@
 ## 2.3.1 – 2.3.2 更新
 
 - **智能推荐（Top 3）算法升级（2.3.1）**：改用**曲库相对突出度权重**（消除真实音乐 1/f 低频能量偏置）+ **固定声学/限幅刻度校准**（独立于耳机库均值，新增品牌零漂移）+ **Top 3 频段多样性约束与单频段回退**，确保不同耳机组合真实按频段分歧动态切换推荐曲目。
-- **全量耳机双侧开放 & 新增 Sony WH-1000XM4 Wireless / Apple AirPods Pro 3（2.3.1 – 2.3.2）**：基于 `js/data.js` 数据驱动，将全部 26 款耳机按「入耳式 · IEM (12)」与「头戴式 · Over-Ear (14)」分组开放至「我戴的耳机」，并将全部 24 款实测耳机开放至「目标耳机」（`1Mii E700` 与 `倍思 H1i` 因无实测曲线仍仅作估算佩戴基准）；新增 **Sony WH-1000XM4 Wireless**（RTINGS B&K 5128 原始左右声道测量，支持搜索「索尼」「XM4」）与 **Apple AirPods Pro 3**（Audio Amigo IEC 60318-4 clone 50% 音量 481 点实测，支持搜索「苹果」「AirPods Pro 3」「APP3」）。
+- **全量耳机双侧开放 & 新增 Sony WH-1000XM4 Wireless / Apple AirPods Pro 3（2.3.1 – 2.3.2）**：基于 `js/data.js` 数据驱动，将全部 29 款耳机按「入耳式 · IEM (12)」与「头戴式 · Over-Ear (17)」分组开放至「我戴的耳机」，并将全部 27 款实测耳机开放至「目标耳机」（`1Mii E700` 与 `倍思 H1i` 因无实测曲线仍仅作估算佩戴基准）；新增 **Sony WH-1000XM4 Wireless**（RTINGS B&K 5128 原始左右声道测量，支持搜索「索尼」「XM4」）与 **Apple AirPods Pro 3**（Audio Amigo IEC 60318-4 clone 50% 音量 481 点实测，支持搜索「苹果」「AirPods Pro 3」「APP3」）。
 - **界面与调音精简（2.3.2）**：OPPO Enco X3 在佩戴栏与目标栏均仅保留「丹拿特调」；主标题仅保留真实可切换的导管/调音模式后缀，测量来源与参考说明归位至副标题小字显示。
 
 ## 2.3.0 升级亮点
@@ -68,17 +68,17 @@
 ## 文件
 
 - index.html 和 styles.css 为播放器、图表及移动端布局。
-- js/data.js 包含 26 个产品、33 条测量记录、16 个 Target 条目。Target 条目按来源或原文件绑定，数量不表示有 16 套不同的声学标准。数字源保留实测声道数值，图片源保留数字化坐标。测量与产品 ID 独立。
+- js/data.js 包含 29 个产品、36 条测量记录、19 个 Target 条目。Target 条目按来源或原文件绑定，数量不表示有 19 套不同的声学标准。数字源保留实测声道数值，图片源保留数字化坐标。测量与产品 ID 独立。
 - js/dsp.js 负责 PCHIP、同库与跨库求差、对齐、平滑、滤波优化、安全扫描、RMSE。
 - js/audio.js 和 js/guard.js 负责音源、RMS 匹配、峰值检查、播放、互补交叉渐变与保护。
 - js/app.js 负责界面和运行时模拟状态。页面的原音通道使用公共前级，不施加模拟 EQ。
-- check.html 与 js/check.js 可运行 1,044 组测试（12 种佩戴配置 × 29 种目标配置 × 3 种采样率），浏览器计算期间请留在前台。validation.csv 与 sources.csv 保留历史测试和来源记录。所有计算文件无需构建。
+- check.html 与 js/check.js 可运行 1,152 组测试（12 种佩戴配置 × 32 种目标配置 × 3 种采样率），浏览器计算期间请留在前台。validation.csv 与 sources.csv 保留历史测试和来源记录。所有计算文件无需构建。
 
 ## 数据口径
 
 1. X3 五预设来自 QQ 音乐 × ReaLab 报告。B&K Type 5128-C，原图标注 1/12 octave。按每幅约 495 像素对应 50 dB 重新读取，横轴为 20 Hz 到 20 kHz 的对数轴。彩线按列取中心，五幅灰色虚线读数取中位。481 点是图像数字化采样，不能当成实验室的原始数值文件。边界线宽、局部遮挡与插值均有读数误差。报告没有确认 ANC、蓝牙编码或个性化音效状态。
 2. Meze Alba 两份独立测量来自 Audio Amigo 和 Jaytiss。原 Super Review 文件高端只有 19.75 kHz，未拿它外推。Jaytiss 的 711 类别仅有二级来源支持，具体硬件不详。两库各自公开的 Harman Target 文件数值相同，耳机 L/R 数据各自独立。Hidizs MP145 Pro 红、金、银管、Moondrop Kadenz B 管及 Apple AirPods Pro 3（50% 音量右声道 481 点实测）来自 Audio Amigo。Truthear x Crinacle ZERO:RED（原配线标准版）和 Sennheiser IE 600 采用 Audio Amigo 的 IEC 60318-4 clone 实测数据。左右声道各 481 点，覆盖 20 Hz 至 20 kHz，平滑度为 1/12 倍频程。两款均按原始频点取左右声道 SPL 的 dB 算术平均，未外推，沿用 T-ag。两端的高频 Target 可能存在很陡的滚降，理论差值可能很大，界面可选择聚焦视图。请对照工程目标和实际曲线。
-3. RTINGS 使用原始左右声道图表 JSON。HMS II.3 和 B&K 5128 独立处理（含新增的 Sony WH-1000XM4 Wireless RTINGS B&K 5128 原始 L/R 957 点测量）。保留原始频率、各声道平均值与 Target Response 数值，处理层按左右 dB 均值在 481 个对数频点上重采样。Amiron Wireless 是铜版的参考型号，未取得 Copper 专属测量。厂商说明见数据文件内 referenceUrl。
+3. RTINGS 使用原始左右声道图表 JSON。HMS II.3 和 B&K 5128 独立处理（含新增的 Sony WH-1000XM4 Wireless RTINGS B&K 5128 原始 L/R 957 点测量）。保留原始频率、各声道平均值与 Target Response 数值，处理层按左右 dB 均值在 481 个对数频点上重采样。2026-12-23 新增 Sennheiser HD 650、Beyerdynamic DT 900 Pro X、Focal Clear Mg，均使用 RTINGS HMS II.3 公开原始测量，左右各 534 点（9.857–21697.804 Hz），取左右 dB 算术平均后在 20 Hz–20 kHz 内做对数 PCHIP 重采样，逐款绑定原始 Target，全频段无外推。Amiron Wireless 是铜版的参考型号，未取得 Copper 专属测量。厂商说明见数据文件内 referenceUrl。
 4. Momentum 4 额外保留 Headphones.com 的 B&K 5128 比较图，Momentum 5 取同图 ANC 曲线。两条均处于扩散场补偿坐标。该图提供偏好区间，未提供唯一的标准 Target 数字文件。此处按灰色区间上下边界中线计算派生参考，标记 REFERENCE_ONLY，不能视为独立发布的官方标准曲线。与 RTINGS 的跨库结果仅作趋势估算。图中颜色遮挡与线宽会影响读数。
 5. 只有对应数据齐备的产品进入本地可用库。并未把旧版 43 条记录全部迁移，也没有将旧版 19 个点扩成高密度曲线。部分旧型号缺少覆盖完整频带的公开来源。已知频率范围不足的数字文件排除。资料原作者保留权利，各条测量的来源和 SHA-256 见 `js/data.js` 中的 `rawFiles`。仅供本地交叉验收，外部再发布前请核对对应使用许可。
 
